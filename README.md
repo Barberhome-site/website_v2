@@ -221,7 +221,7 @@ bios viennent de l'API, en italien.
   distinction avis GLAMRO / avis des professionnels.
 - **Cookies (P0)** : rien d'autre que le nécessaire avant le choix ; Accetta / Rifiuta / Personalizza au même
   niveau ; X = refus ; preuve (version, date, choix) stockée et envoyée à l'API ; « Gestisci cookie » dans le footer ;
-  GA4 (Consent Mode v2, conteneur `GTM-M625CVRL`) chargé seulement après consentement, sans données personnelles ;
+  GA4 (Consent Mode v2, ID de mesure `G-FK165T4KP6`) chargé seulement après consentement, sans données personnelles ;
   dans GA, masquer le paramètre d'URL `cap` (Flux de données → Masquer les données → Paramètres de requête d'URL).
 - **Accessibilité** : skip link, focus visible, boutons ≥ 48 px, cibles ≥ 44 px, un H1 par page, labels persistants,
   erreurs textuelles, `autocomplete`, messages de succès, `<dialog>` natif pour les préférences.

@@ -17,7 +17,7 @@ export const environment = {
    * Balise Google (Analytics 4) — chargée UNIQUEMENT après consentement « analytics » (brief §13).
    * Conteneur Tag Manager `GTM-…` (snippet actuel fourni par Google Analytics) ou ID de mesure `G-…`.
    */
-  googleTagId: 'GTM-M625CVRL',
+  googleTagId: 'G-FK165T4KP6',
 
   /**
    * Fond de carte : style vectoriel « Dark » d'OpenFreeMap (gratuit, sans clé ni quota, usage commercial autorisé).
