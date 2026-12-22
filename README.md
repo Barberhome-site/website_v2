@@ -140,7 +140,7 @@ contenu de cette popup : les composants appellent toujours `BookingService.open(
 Deux applications : `apps.client` (réservation) et `apps.pro` (professionnels) dans `site.config.ts`.
 Le composant `<app-store-buttons app="client|pro">` affiche les liens de l'une ou l'autre.
 
-Les boutons « Scarica l'app » (header, menu mobile) passent par `core/app-download/AppDownload` :
+Les boutons « Scarica l'app » (header, menu mobile, barre du bas) passent par `core/app-download/AppDownload` :
 sur iPhone/iPad ou Android, ils mènent directement au store de l'application clients ; sur ordinateur, ils font
 défiler jusqu'au premier élément `[data-app-download]` de la page (une section de la page si elle en a une, sinon
 les badges du footer) et lui donnent le focus. La détection d'appareil (`device-platform.ts`) est commune avec la
@@ -254,6 +254,8 @@ bios viennent de l'API, en italien.
 - **Header** : noir, menu Servizi · Come funziona · Sicurezza · Assistenza · Chi siamo (navigation dans
   `site.config.ts`, colonne du footer dans `footerNav`), puis « Per professionisti » et « Scarica l'app ». « Dove siamo »
   reste accessible par les boutons « Verifica la disponibilità » et le footer. Menu plein écran sous 1120 px.
+- **Barre du bas (mobile, < 768 px)** : `layout/dock`, « Scarica l'app » (store selon le téléphone, nouvel onglet) et
+  WhatsApp avec un message déjà écrit (`whatsappLink()` dans `site.config.ts`).
 - **Réservation** : bouton « Prenota » → popup vers l'App Store / Google Play selon l'appareil ; icône profil sur chaque carte.
 - **Carte** : clusters par ville (jamais de position précise), liste accessible équivalente toujours présente,
   bottom sheet sur mobile, états chargement / aucun résultat / erreur / zone non couverte / géolocalisation refusée.

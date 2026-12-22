@@ -41,6 +41,10 @@ export const IT = {
     home: 'Home',
     breadcrumb: 'Percorso',
     newTab: '(si apre in una nuova scheda)',
+    whatsappCta: 'Scrivici su WhatsApp',
+    whatsappMessage: 'Ciao, ho bisogno di aiuto con GLAMRO',
+    /** Nom de la barre fixe en bas de l'écran sur mobile. */
+    dockLabel: 'Scarica l\'app o scrivici',
     optional: '(facoltativo)',
     optionalF: '(facoltativa)',
     loading: 'Caricamento',

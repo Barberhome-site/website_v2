@@ -1,0 +1,14 @@
+@let t = i18n.d();
+<aside class="dock" [attr.aria-label]="t.common.dockLabel">
+  <a [href]="download.href()" class="btn btn--primary dock__download" rel="noopener"
+     [attr.target]="download.target()" (click)="download.handleClick($event, 'dock')">
+    {{ t.nav.download }}
+    @if (download.storeUrl()) {
+      <span class="visually-hidden">{{ t.common.newTab }}</span>
+    }
+  </a>
+  <a [href]="whatsappHref()" class="btn btn--outline dock__whatsapp" target="_blank" rel="noopener" (click)="trackWhatsapp()">
+    <app-icon name="whatsapp" [strokeWidth]="2" />
+    <span class="visually-hidden">{{ t.common.whatsappCta }} {{ t.common.newTab }}</span>
+  </a>
+</aside>

@@ -5,14 +5,13 @@ import {
   DestroyRef,
   ElementRef,
   afterNextRender,
-  computed,
   inject,
   signal,
   viewChild,
 } from '@angular/core';
-import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { filter, map } from 'rxjs';
+import { filter } from 'rxjs';
 import { AnalyticsService } from '../../core/analytics/analytics.service';
 import { AppDownload } from '../../core/app-download/app-download.service';
 import { SITE } from '../../core/config/site.config';
@@ -52,19 +51,6 @@ export class Header {
   private readonly doc = inject(DOCUMENT);
   private readonly router = inject(Router);
 
-  /** Adresse de la page courante, sans fragment. */
-  private readonly currentUrl = toSignal(
-    this.router.events.pipe(
-      filter((e): e is NavigationEnd => e instanceof NavigationEnd),
-      map((e) => e.urlAfterRedirects),
-    ),
-    { initialValue: this.router.url },
-  );
-
-  /** Store sur téléphone ; sinon ancre vers les badges de la page courante (`<base href="/">` oblige à garder le chemin). */
-  protected readonly downloadHref = computed(
-    () => this.download.storeUrl() ?? `${this.currentUrl().split('#')[0]}#scarica-app`,
-  );
   private readonly menu = viewChild<ElementRef<HTMLDialogElement>>('menu');
 
   constructor() {

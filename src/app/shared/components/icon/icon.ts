@@ -25,6 +25,8 @@ const ICONS = {
   pause: ['M8 5v14', 'M16 5v14'],
   play: ['M7 4l13 8-13 8V4z'],
   close: ['M6 6l12 12', 'M18 6L6 18'],
+  /** Bulle de discussion (WhatsApp), comme dans le mockup. */
+  whatsapp: ['M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.1A8.5 8.5 0 1 1 21 11.5Z'],
   menu: ['M4 7h16', 'M4 12h16', 'M4 17h16'],
   locate: ['M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M12 2v3', 'M12 19v3', 'M2 12h3', 'M19 12h3'],
   user: ['M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M4 21a8 8 0 0 1 16 0'],

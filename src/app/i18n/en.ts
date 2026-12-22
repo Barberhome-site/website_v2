@@ -38,6 +38,10 @@ export const EN: Dict = {
     home: 'Home',
     breadcrumb: 'Breadcrumb',
     newTab: '(opens in a new tab)',
+    whatsappCta: 'Message us on WhatsApp',
+    whatsappMessage: 'Hi, I need help with GLAMRO',
+    /** Nom de la barre fixe en bas de l'écran sur mobile. */
+    dockLabel: 'Get the app or message us',
     optional: '(optional)',
     optionalF: '(optional)',
     loading: 'Loading',

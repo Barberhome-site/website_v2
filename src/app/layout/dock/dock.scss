@@ -1,0 +1,38 @@
+// Mobile uniquement ; au-dessus du contenu, sous le header (800), les panneaux (900) et le bandeau cookies (950).
+:host {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  :host {
+    display: block;
+  }
+}
+
+.dock {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 700;
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+  background: rgba(10, 10, 10, 0.96);
+  border-top: 1px solid var(--c-border);
+}
+
+.dock__download {
+  flex: 1;
+  min-height: 50px;
+}
+
+.dock__whatsapp {
+  flex: none;
+  min-width: 56px;
+  min-height: 50px;
+  padding: 0 1rem;
+
+  app-icon {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+}

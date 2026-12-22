@@ -1,4 +1,7 @@
 import { DOCUMENT, Injectable, afterNextRender, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router } from '@angular/router';
+import { filter, map } from 'rxjs';
 import { AnalyticsService } from '../analytics/analytics.service';
 import { SITE } from '../config/site.config';
 import { DevicePlatform, detectPlatform } from './device-platform';
@@ -33,6 +36,26 @@ export class AppDownload {
         return null;
     }
   });
+
+  private readonly router = inject(Router);
+
+  /** Adresse de la page courante, sans fragment. */
+  private readonly currentUrl = toSignal(
+    this.router.events.pipe(
+      filter((e): e is NavigationEnd => e instanceof NavigationEnd),
+      map((e) => e.urlAfterRedirects),
+    ),
+    { initialValue: this.router.url },
+  );
+
+  /**
+   * `href` des boutons : store sur téléphone ; sinon ancre vers les badges de la page courante
+   * (`<base href="/">` oblige à garder le chemin, sinon « #… » mènerait à l'accueil).
+   */
+  readonly href = computed(() => this.storeUrl() ?? `${this.currentUrl().split('#')[0]}#scarica-app`);
+
+  /** Le store s'ouvre dans un nouvel onglet ; le défilement reste dans la page. */
+  readonly target = computed(() => (this.storeUrl() ? '_blank' : null));
 
   constructor() {
     afterNextRender(() => this.platform.set(detectPlatform(this.doc.defaultView)));

@@ -18,13 +18,14 @@ import { LangPreference } from './core/i18n/lang-preference.service';
 import { BookingDialog } from './layout/booking/booking-dialog';
 import { ConsentBanner } from './layout/consent/consent-banner';
 import { ConsentPreferences } from './layout/consent/consent-preferences';
+import { Dock } from './layout/dock/dock';
 import { Footer } from './layout/footer/footer';
 import { Header } from './layout/header/header';
 import { LangSuggest } from './layout/lang-suggest/lang-suggest';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Header, Footer, ConsentBanner, ConsentPreferences, BookingDialog, LangSuggest],
+  imports: [RouterOutlet, Header, Footer, Dock, ConsentBanner, ConsentPreferences, BookingDialog, LangSuggest],
   template: `
     <a class="skip-link" href="#contenuto" (click)="skipToContent($event)">{{ i18n.d().nav.skip }}</a>
     <app-lang-suggest />
@@ -38,6 +39,7 @@ import { LangSuggest } from './layout/lang-suggest/lang-suggest';
       <router-outlet />
     </main>
     <app-footer />
+    <app-dock />
 
     <app-consent-banner />
     <app-consent-preferences />

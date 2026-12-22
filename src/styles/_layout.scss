@@ -144,3 +144,10 @@
     color: var(--c-on-accent);
   }
 }
+
+// Place réservée sous le footer pour la barre fixe du bas (layout/dock), mobile uniquement.
+@media (max-width: 767.98px) {
+  body {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+}

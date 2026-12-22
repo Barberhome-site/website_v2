@@ -101,3 +101,8 @@ export const SITE = {
 export type NavKey = (typeof SITE.nav | typeof SITE.footerNav)[number]['key'];
 
 export type AppKind = keyof typeof SITE.apps;
+
+/** Lien WhatsApp avec un message déjà écrit. */
+export function whatsappLink(message: string): string {
+  return `${SITE.contact.whatsappUrl}?text=${encodeURIComponent(message)}`;
+}

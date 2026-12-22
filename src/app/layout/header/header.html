@@ -23,8 +23,8 @@
         {{ t.nav.pros }}
       </a>
 
-      <a [href]="downloadHref()" class="btn btn--primary btn--sm header__download" rel="noopener"
-         [attr.target]="download.storeUrl() ? '_blank' : null" (click)="download.handleClick($event, 'header')">
+      <a [href]="download.href()" class="btn btn--primary btn--sm header__download" rel="noopener"
+         [attr.target]="download.target()" (click)="download.handleClick($event, 'header')">
         {{ t.nav.download }}
         @if (download.storeUrl()) {
           <span class="visually-hidden">{{ t.common.newTab }}</span>
@@ -71,8 +71,8 @@
   </nav>
 
   <div class="mobile-menu__ctas">
-    <a [href]="downloadHref()" class="btn btn--primary btn--block" rel="noopener"
-       [attr.target]="download.storeUrl() ? '_blank' : null" (click)="onMenuDownload($event)">
+    <a [href]="download.href()" class="btn btn--primary btn--block" rel="noopener"
+       [attr.target]="download.target()" (click)="onMenuDownload($event)">
       {{ t.nav.download }}
       @if (download.storeUrl()) {
         <span class="visually-hidden">{{ t.common.newTab }}</span>
