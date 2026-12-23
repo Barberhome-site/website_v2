@@ -5,7 +5,7 @@ import { filter } from 'rxjs';
 
 /** Blocs qui apparaissent au défilement (mockup) : enfants directs des sections, cartes des grilles. */
 const TARGETS = [
-  'main section:not(.hero) > .container > *',
+  'main section:not(.hero) > .container:not(.flow) > *',
   'main .services-grid > li',
   'main .steps > li',
   'main .story > li',

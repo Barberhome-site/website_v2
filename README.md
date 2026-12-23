@@ -265,6 +265,9 @@ bios viennent de l'API, en italien.
   coupées si « réduire les animations » est activé. Ouverture de l'accueil (zoom de la photo, texte en cascade, trait
   jaune), bande défilante, onde du bouton vidéo, en-têtes des pages, et apparition des blocs au défilement. Les blocs
   déjà visibles au chargement ne sont jamais masqués, et sans JavaScript tout reste visible.
+- **Come funziona** : quatre étapes (Cerca, Scegli, Prenota, Rilassati) ; sur ordinateur, téléphone fixe à gauche dont
+  la capture suit l'étape au centre de l'écran et ligne jaune de progression ; sur téléphone, capture sous chaque étape.
+  Captures dans `public/images/app/` (converties depuis `schermate_app` du mockup).
 - **Barre du bas (mobile, < 768 px)** : `layout/dock`, « Scarica l'app » (store selon le téléphone, nouvel onglet) et
   WhatsApp avec un message déjà écrit (`whatsappLink()` dans `site.config.ts`).
 - **Réservation** : bouton « Prenota » → popup vers l'App Store / Google Play selon l'appareil ; icône profil sur chaque carte.

@@ -1,86 +1,53 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { LocalizePathPipe } from '../../core/i18n/i18n.pipes';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DOCUMENT,
+  DestroyRef,
+  ElementRef,
+  NgZone,
+  afterNextRender,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { AppDownload } from '../../core/app-download/app-download.service';
+import { FormatPipe } from '../../core/i18n/i18n.pipes';
 import { I18n } from '../../core/i18n/i18n.service';
-import { faqLd } from '../../core/seo/json-ld';
 import { SeoService } from '../../core/seo/seo.service';
+import { AppFinalCta } from '../../shared/components/app-promo/app-final-cta';
 import { Breadcrumbs } from '../../shared/components/breadcrumbs/breadcrumbs';
-import { FaqList } from '../../shared/components/faq-list/faq-list';
-import { Icon, IconName } from '../../shared/components/icon/icon';
-import { StoreButtons } from '../../shared/components/store-buttons/store-buttons';
 
-/** Ancres et icônes (identiques dans toutes les langues), textes dans le dictionnaire `how.stages`. */
-const STAGE_IDS = ['ricerca', 'scelta', 'prenotazione', 'arrivo', 'pagamento', 'assistenza'];
-const STAGE_ICONS: IconName[] = ['search', 'user', 'calendar', 'bike', 'card', 'clock', 'headset'];
+/** Captures de l'app, dans l'ordre des étapes (`how.flow`). */
+const SCREENS = ['/images/app/1-cerca.webp', '/images/app/2-scegli.webp', '/images/app/3-prenota.webp', '/images/app/4-rilassati.webp'];
 
+/**
+ * Come funziona (mockup) : quatre étapes ; sur ordinateur, un téléphone reste fixe à gauche et montre la capture
+ * de l'étape au centre de l'écran, une ligne jaune avance avec le défilement. Sur téléphone, chaque étape a sa
+ * capture sous le texte. Sans JavaScript, tout reste lisible (toutes les étapes pleinement visibles).
+ */
 @Component({
   selector: 'app-how-it-works-page',
-  imports: [RouterLink, LocalizePathPipe, Breadcrumbs, FaqList, Icon, StoreButtons],
-  template: `
-    @let t = i18n.d().how;
-    <div class="page-head">
-      <div class="container">
-        <app-breadcrumbs [items]="crumbs" />
-        <h1>{{ t.title }}</h1>
-        <p class="lead">{{ t.lead }}</p>
-        <nav [attr.aria-label]="t.toc" class="toc">
-          <ul role="list">
-            @for (s of t.stages; track $index) {
-              <li><a routerLink="." [fragment]="ids[$index]">{{ s.title }}</a></li>
-            }
-          </ul>
-        </nav>
-      </div>
-    </div>
-
-    <div class="container section">
-      <ol role="list" class="stages">
-        @for (s of t.stages; track $index; let i = $index) {
-          <li [id]="ids[i]" class="stage">
-            <div class="stage__icon"><app-icon [name]="icons[i]" [strokeWidth]="1.4" /></div>
-            <div class="prose">
-              <h2><span class="stage__num">{{ i + 1 }}.</span> {{ s.title }}</h2>
-              <p><strong>{{ s.answer }}</strong></p>
-              <p>{{ s.detail }}</p>
-              @if (s.placeholder) {
-                <p [class.placeholder]="s.placeholder.startsWith('[')">{{ s.placeholder }}</p>
-              }
-            </div>
-          </li>
-        }
-      </ol>
-
-      <div class="cta-row">
-        <a class="btn btn--primary" [routerLink]="'/disponibilita' | lp: i18n.lang()">{{ i18n.d().cta.primary }}</a>
-        <app-store-buttons placement="how_it_works" />
-      </div>
-    </div>
-
-    <section class="container section section--tight" aria-labelledby="faq-title">
-      <h2 id="faq-title">{{ i18n.d().common.faq }}</h2>
-      <app-faq-list [faqs]="t.faqs" />
-    </section>
-  `,
-  styles: `
-    .toc ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-top: 1.5rem; }
-    .toc a { display: inline-flex; min-height: 44px; align-items: center; font-size: .9375rem; color: var(--c-muted); }
-    .stages { display: grid; gap: 2.5rem; margin-bottom: 2.5rem; }
-    .stage { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--c-border); }
-    .stage__icon { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--c-card); border: 1px solid var(--c-border); }
-    .stage__icon app-icon { width: 1.75rem; height: 1.75rem; color: var(--c-accent); }
-    .stage h2 { margin-top: .5rem; }
-    .stage__num { color: var(--c-accent); }
-  `,
+  imports: [Breadcrumbs, AppFinalCta, FormatPipe],
+  templateUrl: './how-it-works-page.html',
+  styleUrl: './how-it-works-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HowItWorksPage {
   protected readonly i18n = inject(I18n);
-  protected readonly ids = STAGE_IDS;
-  protected readonly icons = STAGE_ICONS;
+  protected readonly download = inject(AppDownload);
+  protected readonly screens = SCREENS;
   protected readonly crumbs = [
     { label: this.i18n.d().common.home, path: '/' },
     { label: this.i18n.d().nav.how, path: '/come-funziona' },
   ];
+
+  /** Étape au centre de l'écran. */
+  protected readonly active = signal(0);
+  /** Vrai une fois le suivi du défilement actif (les étapes inactives sont alors atténuées). */
+  protected readonly live = signal(false);
+
+  private readonly list = viewChild.required<ElementRef<HTMLOListElement>>('flow');
+  private readonly fill = viewChild.required<ElementRef<HTMLElement>>('fill');
 
   constructor() {
     const t = this.i18n.d();
@@ -90,7 +57,59 @@ export class HowItWorksPage {
       description: t.how.seoDescription,
       path: '/come-funziona',
       breadcrumbs: this.crumbs,
-      jsonLd: [faqLd(t.how.faqs)],
+    });
+
+    const doc = inject(DOCUMENT);
+    const zone = inject(NgZone);
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const win = doc.defaultView;
+      if (!win || !('IntersectionObserver' in win)) {
+        return;
+      }
+      const ol: HTMLOListElement = this.list().nativeElement;
+      const items = Array.from(ol.querySelectorAll<HTMLElement>(':scope > li'));
+      // L'étape qui traverse la bande centrale de l'écran devient l'étape active.
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              this.active.set(Number((entry.target as HTMLElement).dataset['step']));
+            }
+          }
+        },
+        { rootMargin: '-45% 0px -45% 0px' },
+      );
+      items.forEach((li) => io.observe(li));
+      this.live.set(true);
+
+      // Ligne de progression : scaleY (transform seulement), sans passer par Angular.
+      let frame = 0;
+      const update = (): void => {
+        frame = 0;
+        const r = ol.getBoundingClientRect();
+        const p = Math.max(0, Math.min(1, (win.innerHeight * 0.5 - r.top) / r.height));
+        this.fill().nativeElement.style.transform = `scaleY(${p})`;
+      };
+      const onScroll = (): void => {
+        if (!frame) {
+          frame = win.requestAnimationFrame(update);
+        }
+      };
+      zone.runOutsideAngular(() => {
+        win.addEventListener('scroll', onScroll, { passive: true });
+        win.addEventListener('resize', onScroll, { passive: true });
+      });
+      update();
+
+      destroyRef.onDestroy(() => {
+        io.disconnect();
+        win.removeEventListener('scroll', onScroll);
+        win.removeEventListener('resize', onScroll);
+        if (frame) {
+          win.cancelAnimationFrame(frame);
+        }
+      });
     });
   }
 }

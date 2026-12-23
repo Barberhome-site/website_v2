@@ -403,56 +403,15 @@ export const EN: Dict = {
   },
   how: {
     title: 'How GLAMRO works',
-    lead: 'GLAMRO is a beauty delivery marketplace: you search for a service in your area, choose a verified professional, book and pay in the app, and the professional comes to the address you gave.',
-    toc: 'On this page',
-    stages: [
-      {
-        title: 'Search',
-        answer: 'Enter your city or postcode, the service you need and, if you like, a date.',
-        detail: 'You only see verified professionals who cover your area and are available. If your area is not covered yet, we tell you straight away.',
-        placeholder: '',
-      },
-      {
-        title: 'Choose',
-        answer: 'Compare profiles, services, prices, areas and client reviews.',
-        detail: 'Each profile shows skills, services with duration and price, areas served and verification status. There are no paid positions today.',
-        placeholder: '',
-      },
-      {
-        title: 'Book',
-        answer: 'You book in the GLAMRO app by choosing the day, time and address.',
-        detail: 'Before confirming you see a summary with the final price: the price you see is the price you pay.',
-        placeholder: '',
-      },
-      {
-        title: 'Arrival',
-        answer: 'The professional comes to the address you gave with products and tools.',
-        detail: 'You only need a space suited to the chosen service: details are given in the service description.',
-        placeholder: '',
-      },
-      {
-        title: 'Payment',
-        answer: 'You register your card when you book and pay only once the service is done.',
-        detail: 'The amount is held 24 hours before and charged only once the service is done. You do not handle cash with the professional.',
-        placeholder: 'You pay by credit or debit card. GLAMRO collects payment in the name and on behalf of the professional.',
-      },
-      {
-        title: 'Support',
-        answer: 'The GLAMRO team helps you before, during and after the service.',
-        detail: 'You can contact us from the app or the Help page for questions, booking issues or complaints.',
-        placeholder: '',
-      },
+    heading: 'From your phone to your door, in four steps.',
+    /** Quatre étapes, chacune avec une capture de l'app (public/images/app/). */
+    flow: [
+      { title: 'Search', lead: 'Enter your area and the service you need.', text: 'You only see verified professionals available near you.' },
+      { title: 'Choose', lead: 'Look at the profile, services, prices and portfolio.', text: 'The price you see is the price you pay.' },
+      { title: 'Book', lead: 'Choose the services, the day and the time.', text: 'You pay in the app by card, only once the service is done.' },
+      { title: 'Relax', lead: 'The professional comes to you.', text: 'At home, at the office or at the hotel, with everything needed.' },
     ],
-    faqs: [
-      {
-        question: 'Who performs the service?',
-        answer: 'The service is performed by independent professionals verified by GLAMRO. GLAMRO runs the platform, booking, payment and support.',
-      },
-      {
-        question: 'Can I book on the website?',
-        answer: 'On the website you check availability and choose the professional; booking and payment are completed in the GLAMRO app.',
-      },
-    ],
+    screenAlt: 'GLAMRO app: {step}',
     seoDescription:
       'Search your area, choose the professional, book and pay in the app. Here is how GLAMRO works, step by step.',
   },

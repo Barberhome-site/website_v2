@@ -406,56 +406,15 @@ export const IT = {
   },
   how: {
     title: 'Come funziona GLAMRO',
-    lead: 'GLAMRO è un marketplace di beauty delivery: cerchi un servizio nella tua zona, scegli un professionista verificato, prenoti e paghi nell\'app, e il professionista arriva all\'indirizzo che hai indicato.',
-    toc: 'In questa pagina',
-    stages: [
-      {
-        title: 'Ricerca',
-        answer: 'Inserisci città o CAP, il servizio che ti serve e, se vuoi, una data.',
-        detail: 'Vedi solo i professionisti verificati che coprono la tua zona e risultano disponibili. Se la tua zona non è ancora coperta, te lo diciamo subito.',
-        placeholder: '',
-      },
-      {
-        title: 'Scelta',
-        answer: 'Confronta profili, servizi, prezzi, zone e recensioni dei clienti.',
-        detail: 'Ogni profilo mostra competenze, servizi con durata e prezzo, zone servite e stato di verifica. Oggi non ci sono posizioni a pagamento.',
-        placeholder: '',
-      },
-      {
-        title: 'Prenotazione',
-        answer: 'Prenoti nell\'app GLAMRO scegliendo giorno, orario e indirizzo.',
-        detail: 'Prima della conferma vedi il riepilogo con il prezzo finale: il prezzo che vedi è quello che paghi.',
-        placeholder: '',
-      },
-      {
-        title: 'Arrivo',
-        answer: 'Il professionista raggiunge l\'indirizzo indicato con prodotti e strumenti.',
-        detail: 'Ti serve solo lo spazio adatto al servizio scelto: le indicazioni sono riportate nella scheda del servizio.',
-        placeholder: '',
-      },
-      {
-        title: 'Pagamento',
-        answer: 'Registri la carta quando prenoti e paghi solo a servizio svolto.',
-        detail: 'L\'importo viene bloccato 24 ore prima e addebitato solo a servizio svolto. Non devi gestire contanti con il professionista.',
-        placeholder: 'Paghi con carta di credito o di debito. GLAMRO incassa in nome e per conto del professionista.',
-      },
-      {
-        title: 'Assistenza',
-        answer: 'Il team GLAMRO ti aiuta prima, durante e dopo il servizio.',
-        detail: 'Puoi contattarci dall\'app o dalla pagina Assistenza per domande, problemi con una prenotazione o reclami.',
-        placeholder: '',
-      },
+    heading: 'Dal telefono a casa tua, in quattro passi.',
+    /** Quatre étapes, chacune avec une capture de l'app (public/images/app/). */
+    flow: [
+      { title: 'Cerca', lead: 'Inserisci la tua zona e il servizio che ti serve.', text: 'Vedi solo professionisti verificati e disponibili vicino a te.' },
+      { title: 'Scegli', lead: 'Guarda profilo, servizi, prezzi e portfolio.', text: 'Il prezzo che vedi è quello che paghi.' },
+      { title: 'Prenota', lead: 'Scegli i servizi, il giorno e l\'orario.', text: 'Paghi nell\'app con carta, solo a servizio svolto.' },
+      { title: 'Rilassati', lead: 'Il professionista arriva da te.', text: 'A casa, in ufficio o in hotel, con tutto il necessario.' },
     ],
-    faqs: [
-      {
-        question: 'Chi esegue il servizio?',
-        answer: 'Il servizio è eseguito da professionisti indipendenti verificati da GLAMRO. GLAMRO gestisce la piattaforma, la prenotazione, il pagamento e l\'assistenza.',
-      },
-      {
-        question: 'Posso prenotare dal sito?',
-        answer: 'Dal sito verifichi la disponibilità e scegli il professionista; la prenotazione e il pagamento si completano nell\'app GLAMRO.',
-      },
-    ],
+    screenAlt: 'App GLAMRO: {step}',
     seoDescription:
       'Cerchi nella tua zona, scegli il professionista, prenoti e paghi nell\'app. Ecco come funziona GLAMRO, passo per passo.',
   },

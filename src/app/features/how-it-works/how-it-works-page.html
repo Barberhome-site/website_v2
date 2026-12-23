@@ -1,0 +1,53 @@
+@let t = i18n.d();
+<div class="page-head">
+  <div class="container">
+    <app-breadcrumbs [items]="crumbs" />
+    <p class="eyebrow">{{ t.how.title }}</p>
+    <h1>{{ t.how.heading }}</h1>
+  </div>
+</div>
+
+<section class="section" [attr.aria-label]="t.how.title">
+  <div class="container flow">
+    <!-- Ordinateur : téléphone fixe, la capture suit l'étape active (décoratif : les captures ont aussi leur version sous chaque étape). -->
+    <div class="flow__phone-col" aria-hidden="true">
+      <div class="flow__phone">
+        @for (src of screens; track src; let i = $index) {
+          <img class="flow__screen" [class.is-on]="active() === i" [src]="src" alt="" width="600" height="1284"
+               [attr.loading]="i === 0 ? null : 'lazy'" decoding="async" />
+        }
+      </div>
+    </div>
+
+    <div class="flow__track">
+      <span #fill class="flow__fill" aria-hidden="true"></span>
+      <ol #flow class="flow__steps" [class.is-live]="live()" role="list">
+        @for (step of t.how.flow; track $index; let i = $index; let last = $last) {
+          <li [attr.data-step]="i" [class.is-on]="active() === i">
+            <span class="flow__dot" aria-hidden="true"></span>
+            <span class="flow__num" aria-hidden="true">0{{ i + 1 }}</span>
+            <h2>{{ step.title }}</h2>
+            <p class="flow__lead">{{ step.lead }}</p>
+            <p class="muted">{{ step.text }}</p>
+            @if (last) {
+              <p class="flow__cta">
+                <a class="btn btn--primary" [href]="download.href()" rel="noopener" [attr.target]="download.target()"
+                   (click)="download.handleClick($event, 'how_it_works')">
+                  {{ t.nav.download }}
+                  @if (download.storeUrl()) {
+                    <span class="visually-hidden">{{ t.common.newTab }}</span>
+                  }
+                </a>
+              </p>
+            }
+            <!-- Téléphone : la capture sous le texte de l'étape. -->
+            <img class="flow__screen-m" [src]="screens[i]" [alt]="t.how.screenAlt | fmt: { step: step.title }"
+                 width="600" height="1284" loading="lazy" decoding="async" />
+          </li>
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<app-final-cta placement="how_it_works_final" />
