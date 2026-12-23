@@ -599,21 +599,28 @@ export const IT = {
   },
   about: {
     title: 'Chi siamo',
-    lead: 'GLAMRO è una piattaforma di beauty delivery: connette clienti e professionisti beauty e wellness verificati e permette di scegliere servizio, luogo, momento e professionista in base alla disponibilità reale.',
-    whatTitle: 'Cosa facciamo',
-    whatText:
-      'Portiamo i servizi beauty dove servono: a casa, in ufficio, in hotel o nel luogo di un evento. Il cliente cerca per città, servizio e data, sceglie un professionista verificato e prenota nell\'app.',
-    roleTitle: 'Il nostro ruolo',
-    roleText:
-      'GLAMRO gestisce la piattaforma, la verifica dei professionisti, le prenotazioni, i pagamenti e l\'assistenza. Il servizio è eseguito da professionisti indipendenti.',
-    rolePlaceholder: 'GLAMRO è un intermediario tecnologico: il contratto per il servizio beauty è concluso direttamente tra cliente e professionista. GLAMRO gestisce la piattaforma, la prenotazione e il pagamento, che incassa in nome e per conto del professionista.',
-    glossaryTitle: 'Glossario',
-    glossary: [
-      { term: 'Beauty delivery', definition: 'Servizio beauty o wellness svolto nel luogo scelto dal cliente.' },
-      { term: 'Professionista', definition: 'Persona che offre servizi su GLAMRO dopo la verifica.' },
-      { term: 'Area coperta', definition: 'Zona in cui almeno un professionista verificato è attivo e prenotabile.' },
-      { term: 'Verifica', definition: 'Controllo di identità e requisiti prima della pubblicazione del profilo.' },
+    heading: 'Il beauty merita di stare al passo.',
+    lead: 'GLAMRO è una piattaforma italiana di beauty delivery. È pensata per i professionisti e per i titolari di saloni e centri estetici, e per chi li prenota.',
+    originEyebrow: 'Da dove nasce',
+    originTitle: 'Chi lavora nel beauty lo sa.',
+    origin: [
+      'Il martedì l\'agenda ha i buchi, il sabato non basta. I clienti nuovi arrivano quasi solo con il passaparola, e a volte non tornano. E intanto affitto, bollette e prodotti si pagano lo stesso, anche nelle ore in cui la poltrona resta ferma.',
+      'Fuori, chi cerca un professionista guarda nei gruppi e sui profili social. Nessuno verifica chi c\'è dall\'altra parte, e molte volte chi offre il servizio non è in regola.',
+      'GLAMRO nasce per chi lavora bene e in regola: professionisti e titolari di saloni e centri estetici. È un gestionale gratuito, con agenda, prenotazioni e pagamenti in un\'unica app. Ed è un canale in più per avere visibilità, nuovi clienti e nuove occasioni di guadagno.',
     ],
+    audiences: [
+      { eyebrow: 'Per professionisti e titolari di saloni e centri', title: 'Lavorare in regola, in digitale.', text: 'Profilo, agenda, prenotazioni e pagamenti in un\'unica app: un canale in più per farsi trovare e far crescere la propria attività, senza costi fissi. Prezzi, orari e zone li decide il professionista.' },
+      { eyebrow: 'Per chi prenota', title: 'Un professionista affidabile, quando serve.', text: 'Scegli il servizio, il giorno e il posto. I profili sono verificati e paghi nell\'app, solo a servizio svolto.' },
+    ],
+    valuesEyebrow: 'In cosa crediamo',
+    values: [
+      { title: 'In regola, sempre.', text: 'Su GLAMRO lavora solo chi è in regola. Vogliamo che la strada giusta sia anche la più semplice.' },
+      { title: 'Tecnologia che toglie pensieri.', text: 'Meno messaggi e meno attese. Più tempo per il lavoro e per le persone.' },
+      { title: 'Cresciamo insieme a chi lavora.', text: 'GLAMRO è gratis per i professionisti e guadagna solo quando loro lavorano.' },
+    ],
+    closing: 'Oggi partiamo dai servizi a domicilio, città per città. È il primo passo per dare al beauty italiano gli strumenti che merita.',
+    roleText: 'GLAMRO gestisce la piattaforma, la verifica dei professionisti, le prenotazioni, i pagamenti e l\'assistenza. Il servizio è eseguito da professionisti indipendenti.',
+    rolePlaceholder: 'GLAMRO è un intermediario tecnologico: il contratto per il servizio beauty è concluso direttamente tra cliente e professionista. GLAMRO gestisce la piattaforma, la prenotazione e il pagamento, che incassa in nome e per conto del professionista.',
     companyTitle: 'Dati societari',
     address: 'Sede legale',
     contacts: 'Contatti',

@@ -1,0 +1,91 @@
+@let d = i18n.d();
+@let t = d.about;
+@let lang = i18n.lang();
+<div class="page-head">
+  <div class="container">
+    <app-breadcrumbs [items]="crumbs" />
+    <p class="eyebrow">{{ t.title }}</p>
+    <h1>{{ t.heading }}</h1>
+    <p class="lead">{{ t.lead }}</p>
+  </div>
+</div>
+
+<!-- Grande photo -->
+<section class="section section--tight-top" [attr.aria-label]="d.photos.about">
+  <div class="container">
+    <app-media class="wide-photo" [src]="site.images.about.src" position="50% 62%" [alt]="d.photos.about" icon="bike"
+               sizes="(min-width: 1240px) 96vw, 100vw" />
+  </div>
+</section>
+
+<!-- Da dove nasce -->
+<section class="section section--tight-top" aria-labelledby="origin-title">
+  <div class="container two two--center">
+    <app-media class="origin-photo" ratio="4 / 3" [src]="site.images.storytelling[0].src" position="50% 55%"
+               [alt]="d.photos.story[0]" icon="bag" sizes="(min-width: 940px) 48vw, 100vw" />
+    <div class="prose">
+      <p class="eyebrow">{{ t.originEyebrow }}</p>
+      <h2 id="origin-title" class="origin-title">{{ t.originTitle }}</h2>
+      @for (paragraph of t.origin; track $index) {
+        <p>{{ paragraph }}</p>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Per chi -->
+<section class="section section--raised" [attr.aria-label]="t.title">
+  <div class="container">
+    <ul role="list" class="audiences">
+      @for (a of t.audiences; track $index) {
+        <li class="card">
+          <p class="eyebrow">{{ a.eyebrow }}</p>
+          <h2 class="h3-like">{{ a.title }}</h2>
+          <p class="muted">{{ a.text }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- In cosa crediamo -->
+<section class="section" aria-labelledby="values-title">
+  <div class="container">
+    <h2 id="values-title" class="eyebrow">{{ t.valuesEyebrow }}</h2>
+    <ul role="list" class="values">
+      @for (v of t.values; track $index) {
+        <li>
+          <h3>{{ v.title }}</h3>
+          <p>{{ v.text }}</p>
+        </li>
+      }
+    </ul>
+    <p class="lead closing">{{ t.closing }}</p>
+  </div>
+</section>
+
+<!-- Dati societari -->
+<section class="section section--raised" aria-labelledby="company-title">
+  <div class="container two">
+    <div>
+      <p class="eyebrow">{{ t.companyTitle }}</p>
+      <h2 id="company-title" class="company-name">{{ site.company.legalName }}</h2>
+    </div>
+    <div class="muted company">
+      <p>{{ t.roleText }}</p>
+      <p>{{ t.rolePlaceholder }}</p>
+      <p>
+        {{ t.address }}: {{ site.company.address }}<br />
+        {{ d.footer.vat }} {{ site.company.vatNumber }} · {{ site.company.rea }}<br />
+        PEC: {{ site.company.pec }}
+      </p>
+      <p>
+        {{ t.contacts }}: <a [href]="'mailto:' + site.contact.email">{{ site.contact.email }}</a> ·
+        <a [href]="site.contact.phoneHref">{{ site.contact.phone }}</a> ·
+        <a [routerLink]="'/assistenza' | lp: lang">{{ d.support.title }}</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<app-final-cta placement="about_final" />
