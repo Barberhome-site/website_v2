@@ -233,7 +233,13 @@ export const EN: Dict = {
     support: 'Help',
     seoDescription: 'The requested page does not exist or is no longer available.',
   },
+  /** Section finale « Scarica l'app » (layout commun aux pages). */
+  appCta: {
+    title: 'Your next appointment comes to you.',
+  },
   home: {
+    appStripBook: 'Book in a minute, from your phone.',
+    appStripPros: 'You\'ll find them all in the app.',
     watchVideo: 'Watch the video',
     videoTitle: 'GLAMRO video',
     videoLabel: 'Watch the GLAMRO introduction video',

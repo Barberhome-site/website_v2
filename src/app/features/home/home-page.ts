@@ -9,6 +9,8 @@ import { City, CityCluster, ProfessionalSummary, ServiceCategory } from '../../c
 import { organizationLd, websiteLd } from '../../core/seo/json-ld';
 import { SeoService } from '../../core/seo/seo.service';
 import { asyncState } from '../../core/utils/async-state';
+import { AppFinalCta } from '../../shared/components/app-promo/app-final-cta';
+import { AppStrip } from '../../shared/components/app-promo/app-strip';
 import { CoverageMap } from '../../shared/components/coverage-map/coverage-map';
 import { Icon, IconName } from '../../shared/components/icon/icon';
 import { Media } from '../../shared/components/media/media';
@@ -21,6 +23,8 @@ import { VideoTeaser } from '../../shared/components/video-teaser/video-teaser';
   selector: 'app-home-page',
   imports: [
     RouterLink,
+    AppFinalCta,
+    AppStrip,
     LocalizePathPipe,
     CoverageMap,
     Icon,

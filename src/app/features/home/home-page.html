@@ -57,6 +57,8 @@
   </div>
 </section>
 
+<app-app-strip [title]="t.home.appStripBook" placement="home_strip_book" />
+
 <!-- 3. COME FUNZIONA -->
 <section class="section" aria-labelledby="how-title">
   <div class="container">
@@ -114,6 +116,8 @@
     </p>
   </div>
 </section>
+
+<app-app-strip [title]="t.home.appStripPros" placement="home_strip_pros" />
 
 <!-- 6. STORYTELLING -->
 <section class="section section--raised" aria-labelledby="story-title">
@@ -177,3 +181,6 @@
     </div>
   </div>
 </section>
+
+<!-- FINALE : « Scarica l'app » sur l'accueil fait défiler jusqu'ici -->
+<app-final-cta placement="home_final" />

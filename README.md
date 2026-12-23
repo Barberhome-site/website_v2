@@ -258,6 +258,9 @@ bios viennent de l'API, en italien.
   (vers Dove siamo), badges des stores. Vidéo chargée seulement au clic (`<app-video-teaser>`) : réglée dans
   `SITE.video` (fichier dans `public/video/`, sous-titres .vtt conseillés) ; tant que `src` est vide, la section et
   le bouton « Guarda il video » sont masqués.
+- **Encadrés « App GLAMRO »** (`shared/components/app-promo`) : `<app-app-strip [title]>` (bande avec badges entre
+  deux sections) et `<app-final-cta>` (section finale « Il tuo prossimo appuntamento viene da te. »). La section finale
+  porte `data-app-download` : sur ordinateur, « Scarica l'app » y fait défiler (sinon, footer).
 - **Barre du bas (mobile, < 768 px)** : `layout/dock`, « Scarica l'app » (store selon le téléphone, nouvel onglet) et
   WhatsApp avec un message déjà écrit (`whatsappLink()` dans `site.config.ts`).
 - **Réservation** : bouton « Prenota » → popup vers l'App Store / Google Play selon l'appareil ; icône profil sur chaque carte.

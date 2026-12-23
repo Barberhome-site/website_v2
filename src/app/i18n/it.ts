@@ -236,7 +236,13 @@ export const IT = {
     support: 'Assistenza',
     seoDescription: 'La pagina richiesta non esiste o non è più disponibile.',
   },
+  /** Section finale « Scarica l'app » (layout commun aux pages). */
+  appCta: {
+    title: 'Il tuo prossimo appuntamento viene da te.',
+  },
   home: {
+    appStripBook: 'Prenota in un minuto, dal telefono.',
+    appStripPros: 'Li trovi tutti nell\'app.',
     watchVideo: 'Guarda il video',
     videoTitle: 'Video GLAMRO',
     videoLabel: 'Guarda il video di presentazione di GLAMRO',
