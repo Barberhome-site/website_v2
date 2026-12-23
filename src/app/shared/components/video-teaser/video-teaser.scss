@@ -1,0 +1,87 @@
+.vt {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--c-border);
+  border-radius: calc(var(--radius-l) + 6px);
+  background: #111;
+
+  @media (max-width: 640px) {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.vt__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+
+.vt__poster {
+  position: absolute !important;
+  inset: 0;
+  opacity: 0.38;
+}
+
+// Tout le cadre est cliquable ; le rond jaune porte le triangle.
+.vt__play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.1rem;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--c-text);
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+
+  &:hover .vt__icon {
+    transform: scale(1.06);
+  }
+
+  &:focus-visible {
+    outline-offset: -6px;
+  }
+}
+
+.vt__icon {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+  box-shadow: 0 0 0 12px rgba(239, 210, 75, 0.18);
+  transition: transform var(--dur) var(--ease);
+
+  // Triangle « lecture » dessiné en CSS (plein, centré optiquement).
+  &::after {
+    content: '';
+    margin-left: 6px;
+    border-left: 26px solid currentColor;
+    border-top: 17px solid transparent;
+    border-bottom: 17px solid transparent;
+  }
+
+  @media (max-width: 640px) {
+    width: 64px;
+    height: 64px;
+    box-shadow: 0 0 0 8px rgba(239, 210, 75, 0.18);
+
+    &::after {
+      margin-left: 4px;
+      border-left-width: 20px;
+      border-top-width: 13px;
+      border-bottom-width: 13px;
+    }
+  }
+}

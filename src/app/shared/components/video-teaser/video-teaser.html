@@ -1,0 +1,16 @@
+<div class="vt">
+  @if (playing()) {
+    <video #video class="vt__video" [src]="src()" [poster]="poster()" controls playsinline preload="auto" [attr.aria-label]="label()">
+      @if (captions(); as track) {
+        <track kind="captions" [src]="track" [srclang]="captionsLang()" default />
+      }
+    </video>
+  } @else {
+    <app-media class="vt__poster" [src]="poster()" [position]="posterPosition()" alt="" />
+    <button type="button" class="vt__play" (click)="play()">
+      <span class="vt__icon" aria-hidden="true"></span>
+      <span class="vt__label">{{ title() || label() }}</span>
+      <span class="visually-hidden">{{ label() }}</span>
+    </button>
+  }
+</div>

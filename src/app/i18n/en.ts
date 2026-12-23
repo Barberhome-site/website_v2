@@ -234,9 +234,11 @@ export const EN: Dict = {
     seoDescription: 'The requested page does not exist or is no longer available.',
   },
   home: {
+    watchVideo: 'Watch the video',
+    videoTitle: 'GLAMRO video',
+    videoLabel: 'Watch the GLAMRO introduction video',
     seoDescription:
       'GLAMRO is beauty delivery: book verified hairdressers, make-up artists, beauticians and massage therapists at home or wherever you like.',
-    coverage: 'Bookable today in',
     howTitle: 'How it works',
     howAll: 'All the details',
     steps: [

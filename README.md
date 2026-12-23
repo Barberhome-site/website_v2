@@ -254,6 +254,10 @@ bios viennent de l'API, en italien.
 - **Header** : noir, menu Servizi · Come funziona · Sicurezza · Assistenza · Chi siamo (navigation dans
   `site.config.ts`, colonne du footer dans `footerNav`), puis « Per professionisti » et « Scarica l'app ». « Dove siamo »
   reste accessible par les boutons « Verifica la disponibilità » et le footer. Menu plein écran sous 1120 px.
+- **Accueil, haut de page** : titre « Il beauty diventa delivery. », sous-titre, « Verifica la disponibilità »
+  (vers Dove siamo), badges des stores. Vidéo chargée seulement au clic (`<app-video-teaser>`) : réglée dans
+  `SITE.video` (fichier dans `public/video/`, sous-titres .vtt conseillés) ; tant que `src` est vide, la section et
+  le bouton « Guarda il video » sont masqués.
 - **Barre du bas (mobile, < 768 px)** : `layout/dock`, « Scarica l'app » (store selon le téléphone, nouvel onglet) et
   WhatsApp avec un message déjà écrit (`whatsappLink()` dans `site.config.ts`).
 - **Réservation** : bouton « Prenota » → popup vers l'App Store / Google Play selon l'appareil ; icône profil sur chaque carte.

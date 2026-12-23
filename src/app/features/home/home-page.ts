@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DOCUMENT, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AnalyticsService } from '../../core/analytics/analytics.service';
 import { SITE } from '../../core/config/site.config';
@@ -9,24 +9,26 @@ import { City, CityCluster, ProfessionalSummary, ServiceCategory } from '../../c
 import { organizationLd, websiteLd } from '../../core/seo/json-ld';
 import { SeoService } from '../../core/seo/seo.service';
 import { asyncState } from '../../core/utils/async-state';
-import { AvailabilitySearch } from '../../shared/components/availability-search/availability-search';
 import { CoverageMap } from '../../shared/components/coverage-map/coverage-map';
 import { Icon, IconName } from '../../shared/components/icon/icon';
 import { Media } from '../../shared/components/media/media';
 import { ProsCarousel } from '../../shared/components/pros-carousel/pros-carousel';
 import { ServiceCard } from '../../shared/components/service-card/service-card';
+import { StoreButtons } from '../../shared/components/store-buttons/store-buttons';
+import { VideoTeaser } from '../../shared/components/video-teaser/video-teaser';
 
 @Component({
   selector: 'app-home-page',
   imports: [
     RouterLink,
     LocalizePathPipe,
-    AvailabilitySearch,
     CoverageMap,
     Icon,
     Media,
     ProsCarousel,
     ServiceCard,
+    StoreButtons,
+    VideoTeaser,
   ],
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss',
@@ -66,6 +68,20 @@ export class HomePage {
       path: '/',
       jsonLd: [organizationLd(t.brand.promise), websiteLd(this.i18n.lang())],
     });
+  }
+
+  private readonly doc = inject(DOCUMENT);
+
+  /** « Guarda il video » : défilement doux jusqu'à la vidéo (sans changer l'URL), qui reçoit le focus. */
+  protected scrollToVideo(event: MouseEvent): void {
+    const target = this.doc.getElementById('video');
+    if (!target || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) {
+      return;
+    }
+    event.preventDefault();
+    const reduce = this.doc.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    target.focus({ preventScroll: true });
   }
 
   protected trackPro(placement: string): void {

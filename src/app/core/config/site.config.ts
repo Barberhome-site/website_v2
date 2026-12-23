@@ -77,6 +77,18 @@ export const SITE = {
    * `position` = point de cadrage (object-position). Textes alternatifs : dictionnaire `photos`.
    * Les photos 02, 03, 04, 07 et 12 montrent des marques d'autres sociétés : à remplacer avant la mise en ligne.
    */
+  /**
+   * Vidéo de l'accueil, chargée seulement au clic. Tant que `src` est vide, la section et le bouton
+   * « Guarda il video » ne s'affichent pas. Fichier à déposer dans public/video/ (mp4 H.264, ~1080p).
+   * `captions` : sous-titres WebVTT (.vtt), recommandés pour l'accessibilité.
+   */
+  video: {
+    src: '',
+    captions: '',
+    poster: '/images/storia-2-arriva-da-te.webp',
+    posterPosition: '50% 62%',
+  },
+
   images: {
     hero: { src: '/images/home-apertura.webp', position: '72% center' },
     storytelling: [

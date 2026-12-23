@@ -1,42 +1,39 @@
 @let t = i18n.d();
 @let lang = i18n.lang();
 
-<!-- 2. HERO : promesse, positionnement, delivery, couverture vérifiable, CTA primaire -->
+<!-- HERO (mockup) : titre, sous-titre, explication, CTA, badges des stores -->
 <section class="hero" aria-labelledby="hero-title">
   <app-media class="hero__bg" [src]="site.images.hero.src" [position]="site.images.hero.position" [alt]="t.photos.hero"
              [priority]="true" icon="bike" placeholderAlign="corner" />
   <div class="hero__shade" aria-hidden="true"></div>
 
   <div class="container hero__inner">
-    <div class="hero__copy">
-      <h1 id="hero-title" class="hero__title">{{ t.brand.positioning }}</h1>
-      <span class="accent-rule" aria-hidden="true"></span>
-      <p class="hero__positioning">{{ t.brand.subtitle }}</p>
-      <p class="hero__lead">{{ t.brand.explanation }}</p>
-    </div>
+    <h1 id="hero-title" class="hero__title">{{ t.brand.positioning }}</h1>
+    <span class="accent-rule" aria-hidden="true"></span>
+    <p class="hero__positioning">{{ t.brand.subtitle }}</p>
+    <p class="hero__lead">{{ t.brand.explanation }}</p>
 
-    <div id="verifica" class="hero__search">
-      <app-availability-search variant="hero" [cities]="cities().value" [services]="services().value" />
-    </div>
-
-    <div class="hero__foot">
-      @if (activeCities().length) {
-        <p class="hero__coverage">
-          <app-icon name="pin" />
-          <span>
-            {{ t.home.coverage }}
-            @for (city of activeCities(); track city.slug; let last = $last) {
-              <a [routerLink]="['/dove-siamo', city.slug] | lp: lang">{{ city.name }}</a>{{ last ? '' : ', ' }}
-            }
-          </span>
-        </p>
+    <div class="hero__ctas">
+      <a class="btn btn--primary" [routerLink]="'/dove-siamo' | lp: lang">{{ t.cta.primary }}</a>
+      @if (site.video.src) {
+        <a class="btn btn--outline" href="#video" (click)="scrollToVideo($event)">{{ t.home.watchVideo }}</a>
       }
-      <a class="link-arrow" [routerLink]="'/per-professionisti' | lp: lang" (click)="trackPro('hero')">
-        {{ t.cta.pro }} <app-icon name="arrow-right" />
-      </a>
     </div>
+
+    <app-store-buttons class="hero__stores" app="client" placement="home_hero" />
   </div>
 </section>
+
+<!-- VIDEO : chargée seulement au clic (section masquée tant que le fichier n'est pas configuré) -->
+@if (site.video.src) {
+  <section id="video" class="section section--tight video-section" [attr.aria-label]="t.home.videoTitle" tabindex="-1">
+    <div class="container">
+      <app-video-teaser [src]="site.video.src" [captions]="site.video.captions || null" [captionsLang]="lang"
+                        [poster]="site.video.poster" [posterPosition]="site.video.posterPosition"
+                        [title]="t.home.videoTitle" [label]="t.home.videoLabel" />
+    </div>
+  </section>
+}
 
 <!-- 3. COME FUNZIONA -->
 <section class="section" aria-labelledby="how-title">

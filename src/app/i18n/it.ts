@@ -237,9 +237,11 @@ export const IT = {
     seoDescription: 'La pagina richiesta non esiste o non è più disponibile.',
   },
   home: {
+    watchVideo: 'Guarda il video',
+    videoTitle: 'Video GLAMRO',
+    videoLabel: 'Guarda il video di presentazione di GLAMRO',
     seoDescription:
       'GLAMRO è beauty delivery: prenota parrucchieri, make-up artist, estetiste e massaggiatori verificati, a casa tua o dove preferisci.',
-    coverage: 'Prenotabile oggi a',
     howTitle: 'Come funziona',
     howAll: 'Tutti i dettagli',
     steps: [
