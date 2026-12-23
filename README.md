@@ -269,7 +269,7 @@ bios viennent de l'API, en italien.
   la capture suit l'étape au centre de l'écran et ligne jaune de progression ; sur téléphone, capture sous chaque étape.
   Captures dans `public/images/app/` (converties depuis `schermate_app` du mockup).
 - **Per professionisti** : logo GLAMRO Pro et stores de l'app Pro en haut et en bas, bande 100 % / 0 € / Tu, six points
-  qui s'ouvrent au survol, au toucher ou au clavier (le supplément client n'apparaît que sous « Costi »), quatre étapes
+  qui s'ouvrent au clic, un seul à la fois (le supplément client n'apparaît que sous « Costi »), quatre étapes
   avec WhatsApp et Fiscozen (`SITE.partners`), questions des professionnels. Plus de formulaire de candidature :
   `/per-professionisti/candidatura` redirige (301) vers la page. `/pro` et `/professionisti` (`server/pro-entry.ts`)
   mènent au store GLAMRO Pro sur téléphone et à la page sur ordinateur.

@@ -40,9 +40,9 @@
     </div>
     <ul role="list" class="peek">
       @for (topic of t.topics; track $index; let i = $index) {
-        <li class="peek__item" [class.is-open]="opened().has(i)">
+        <li class="peek__item" [class.is-open]="opened() === i">
           <h3 class="peek__title">
-            <button type="button" class="peek__toggle" [attr.aria-expanded]="opened().has(i)" [attr.aria-controls]="'peek-' + i"
+            <button type="button" class="peek__toggle" [attr.aria-expanded]="opened() === i" [attr.aria-controls]="'peek-' + i"
                     (click)="toggle(i)">
               {{ topic.title }}
             </button>

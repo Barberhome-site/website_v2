@@ -14,7 +14,7 @@ import { StoreButtons } from '../../shared/components/store-buttons/store-button
 
 /**
  * Per professionisti (mockup) : ouverture avec le logo GLAMRO Pro et les stores de l'app Pro, bande jaune
- * (100 %, 0 €, Tu), six points qui s'ouvrent au survol, au toucher ou au clavier, quatre étapes pour entrer
+ * (100 %, 0 €, Tu), six points qui s'ouvrent au clic (un seul à la fois), quatre étapes pour entrer
  * (WhatsApp, Fiscozen), questions des professionnels, stores en bas. Pas de candidature sur le site :
  * tout passe par l'app GLAMRO Pro.
  */
@@ -34,8 +34,8 @@ export class ForProfessionalsPage {
     { label: this.i18n.d().nav.pros, path: '/per-professionisti' },
   ];
 
-  /** Points ouverts par un clic (le survol et le focus les ouvrent aussi, en CSS). */
-  protected readonly opened = signal<ReadonlySet<number>>(new Set());
+  /** Point ouvert (un seul à la fois), ou null. */
+  protected readonly opened = signal<number | null>(null);
 
   protected readonly whatsappHref = whatsappLink(this.i18n.d().pro.whatsappMessage);
 
@@ -51,14 +51,9 @@ export class ForProfessionalsPage {
     });
   }
 
+  /** Ouvre un point et ferme les autres ; un second clic (la croix) le referme. */
   protected toggle(index: number): void {
-    const next = new Set(this.opened());
-    if (next.has(index)) {
-      next.delete(index);
-    } else {
-      next.add(index);
-    }
-    this.opened.set(next);
+    this.opened.update((current) => (current === index ? null : index));
   }
 
   protected track(channel: 'whatsapp' | 'fiscozen'): void {

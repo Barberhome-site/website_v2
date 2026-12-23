@@ -509,7 +509,7 @@ export const EN: Dict = {
     ],
     topicsEyebrow: 'Plainly',
     topicsTitle: 'What you need to know before joining',
-    topicsHint: 'Hover over an item, tap it or reach it with the keyboard to read it.',
+    topicsHint: 'Tap or click an item to read it.',
     /** Le supplément client n'est mentionné qu'ici, sous « Costi » (brief). */
     topics: [
       { title: 'Requirements', text: 'A VAT number for everyone. Hairdressers and beauticians need a salon or centre with SCIA, their own or a partner one. For make-up artists and massage therapists liability insurance is optional and gives you the «Insured» badge.' },

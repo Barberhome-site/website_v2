@@ -512,7 +512,7 @@ export const IT = {
     ],
     topicsEyebrow: 'In chiaro',
     topicsTitle: 'Cosa devi sapere prima di entrare',
-    topicsHint: 'Passa sopra una voce, toccala o raggiungila con la tastiera per leggerla.',
+    topicsHint: 'Tocca o clicca una voce per leggerla.',
     /** Le supplément client n'est mentionné qu'ici, sous « Costi » (brief). */
     topics: [
       { title: 'Requisiti', text: 'Partita IVA per tutti. Parrucchieri ed estetiste devono avere un salone o centro con SCIA, proprio o di appoggio. Per make-up artist e massaggiatori la polizza RC è facoltativa e ti dà il badge «Assicurato».' },
