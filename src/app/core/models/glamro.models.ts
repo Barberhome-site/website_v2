@@ -191,14 +191,6 @@ export interface ProfessionalApplication {
   message?: string;
 }
 
-export interface SupportRequest {
-  name: string;
-  email: string;
-  topic: string;
-  bookingReference?: string;
-  message: string;
-}
-
 export interface SubmitResult {
   ok: true;
   reference?: string;

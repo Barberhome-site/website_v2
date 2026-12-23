@@ -1,120 +1,75 @@
-@let t = i18n.d().support;
+@let d = i18n.d();
+@let t = d.support;
 @let lang = i18n.lang();
 <div class="page-head">
   <div class="container">
     <app-breadcrumbs [items]="crumbs" />
-    <h1>{{ t.title }}</h1>
+    <p class="eyebrow">{{ t.title }}</p>
+    <h1>{{ t.heading }}</h1>
     <p class="lead">{{ t.lead }}</p>
-    <app-last-updated date="2026-11-02" />
   </div>
 </div>
 
-<div class="container section">
-  <div class="two-col">
-    <div class="stack" style="--stack: 3rem">
-      <section aria-labelledby="faq-c">
-        <h2 id="faq-c">{{ t.clientFaqTitle }}</h2>
-        <app-faq-list [faqs]="t.clientFaqs" />
-      </section>
-
-      <section aria-labelledby="faq-p">
-        <h2 id="faq-p">{{ t.proFaqTitle }}</h2>
-        <app-faq-list [faqs]="t.proFaqs" />
-      </section>
-
-      <section id="cancellazioni" class="prose" aria-labelledby="canc-title">
-        <h2 id="canc-title">{{ t.cancelTitle }}</h2>
-        <p>{{ t.cancelAnswer }}</p>
-        <p>{{ t.cancelPlaceholder }}</p>
-        <p>{{ t.cancelMore }} <a [routerLink]="'/cancellazioni-rimborsi' | lp: lang">{{ t.customerTerms }}</a>.</p>
-      </section>
+<section class="section section--tight-top" [attr.aria-label]="t.title">
+  <div class="container help">
+    <!-- WhatsApp -->
+    <div class="wa-box">
+      <h2>{{ t.waTitle }}</h2>
+      <p>{{ t.waText }}</p>
+      <a class="btn btn--dark btn--xl" [href]="whatsappHref()" target="_blank" rel="noopener" (click)="trackWhatsapp()">
+        <app-icon name="whatsapp" [strokeWidth]="2" />
+        {{ d.common.whatsappCta }}
+        <span class="visually-hidden">{{ d.common.newTab }}</span>
+      </a>
+      <p class="small">{{ site.contact.phone }}</p>
     </div>
 
-    <section id="contatti" class="card" aria-labelledby="contact-title">
-      <h2 id="contact-title" class="h3-like">{{ t.contactTitle }}</h2>
-      <p class="muted small">
-        {{ t.orWrite }}
-        <a [href]="'mailto:' + site.contact.email" (click)="trackEmail()">{{ site.contact.email }}</a>
-        · <a [href]="site.contact.phoneHref">{{ site.contact.phone }}</a>
-        · <a [href]="site.contact.whatsappUrl" target="_blank" rel="noopener">WhatsApp<span class="visually-hidden"> {{ i18n.d().common.newTab }}</span></a>.
-      </p>
+    <!-- Email déjà rédigée -->
+    <div class="card mail" id="contatti">
+      <h2 class="mail__title">{{ t.emailTitle }}</h2>
+      <p class="muted small">{{ t.emailIntro | fmt: { email: site.contact.email } }}</p>
 
-      <div aria-live="polite">
-        @if (result() === 'success') {
-          <div class="alert alert--success" role="status" style="margin-bottom: 1.25rem">
-            <app-icon name="check-circle" />
-            <p>{{ t.success }}</p>
-          </div>
-        }
-        @if (result() === 'error') {
-          <div class="alert alert--error" role="alert" style="margin-bottom: 1.25rem">
-            <app-icon name="alert" />
-            <p>{{ t.error }}</p>
-          </div>
-        }
+      <fieldset class="mail__topics">
+        <legend class="field__label">{{ t.topic }}</legend>
+        <div class="chips">
+          @for (item of t.topics; track item) {
+            <button type="button" class="chip" [attr.aria-pressed]="topic() === item" (click)="selectTopic(item)">{{ item }}</button>
+          }
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label class="field__label" for="support-message">{{ t.message }}</label>
+        <textarea #area id="support-message" class="field__control mail__text" spellcheck="false" rows="12"
+                  aria-describedby="support-message-hint" [value]="message()" (input)="onMessageInput($event)"></textarea>
+        <p id="support-message-hint" class="small muted">
+          {{ t.messageHint }} {{ t.privacy }}
+          <a [routerLink]="'/privacy' | lp: lang">{{ t.privacyLink }}</a>.
+        </p>
       </div>
 
-      <form [formGroup]="form" (ngSubmit)="submit()" (input)="onFirstInput()" novalidate class="stack" style="--stack: 1.25rem">
-        <div class="field">
-          <label class="field__label" for="sp-name">{{ t.name }}</label>
-          <input id="sp-name" class="field__control" formControlName="name" autocomplete="name"
-                 [attr.aria-invalid]="showError('name') ? 'true' : null"
-                 [attr.aria-describedby]="showError('name') ? 'sp-name-err' : null" />
-          @if (showError('name')) {
-            <p id="sp-name-err" class="field__error">{{ t.nameError }}</p>
-          }
-        </div>
-
-        <div class="field">
-          <label class="field__label" for="sp-email">{{ t.email }}</label>
-          <input id="sp-email" type="email" class="field__control" formControlName="email" autocomplete="email"
-                 [attr.aria-invalid]="showError('email') ? 'true' : null"
-                 [attr.aria-describedby]="showError('email') ? 'sp-email-err' : null" />
-          @if (showError('email')) {
-            <p id="sp-email-err" class="field__error">{{ t.emailError }}</p>
-          }
-        </div>
-
-        <div class="field">
-          <label class="field__label" for="sp-topic">{{ t.topic }}</label>
-          <select id="sp-topic" class="field__control" formControlName="topic"
-                  [attr.aria-invalid]="showError('topic') ? 'true' : null"
-                  [attr.aria-describedby]="showError('topic') ? 'sp-topic-err' : null">
-            <option value="" disabled>{{ t.topicPlaceholder }}</option>
-            @for (topic of t.topics; track $index) {
-              <option [value]="topic">{{ topic }}</option>
-            }
-          </select>
-          @if (showError('topic')) {
-            <p id="sp-topic-err" class="field__error">{{ t.topicError }}</p>
-          }
-        </div>
-
-        <div class="field">
-          <label class="field__label" for="sp-ref">{{ t.reference }} <span class="muted">{{ i18n.d().common.optional }}</span></label>
-          <input id="sp-ref" class="field__control" formControlName="bookingReference" autocomplete="off" />
-        </div>
-
-        <div class="field">
-          <label class="field__label" for="sp-msg">{{ t.message }}</label>
-          <textarea id="sp-msg" class="field__control" formControlName="message"
-                    [attr.aria-invalid]="showError('message') ? 'true' : null"
-                    [attr.aria-describedby]="showError('message') ? 'sp-msg-err' : 'sp-msg-hint'"></textarea>
-          <span id="sp-msg-hint" class="field__hint">{{ t.messageHint }}</span>
-          @if (showError('message')) {
-            <p id="sp-msg-err" class="field__error">{{ t.messageError }}</p>
-          }
-        </div>
-
-        <p class="small muted">
-          {{ t.privacy }}
-          <a [routerLink]="'/privacy' | lp: lang">{{ t.privacyLink }}</a>
-        </p>
-
-        <button type="submit" class="btn btn--primary btn--block" [disabled]="sending()">
-          {{ sending() ? i18n.d().common.sending : t.send }}
-        </button>
-      </form>
-    </section>
+      <div class="mail__actions">
+        <a class="btn btn--primary" [href]="mailtoHref()" (click)="trackEmail()">{{ t.openMail }}</a>
+        <button type="button" class="btn btn--outline" (click)="copy(area)">{{ t.copy }}</button>
+      </div>
+      <p class="mail__status" role="status">{{ copyStatus() }}</p>
+    </div>
   </div>
-</div>
+</section>
+
+<!-- Questions des clients -->
+<section class="section section--raised" aria-labelledby="faq-title">
+  <div class="container two">
+    <div>
+      <p class="eyebrow">{{ d.common.faq }}</p>
+      <h2 id="faq-title">{{ t.faqTitle }}</h2>
+      <p class="faq-links">
+        <a class="link-arrow" [routerLink]="'/fiducia' | lp: lang">{{ t.linkTrust }} <app-icon name="arrow-right" /></a>
+        <a class="link-arrow" [routerLink]="'/per-professionisti' | lp: lang">{{ t.linkPro }} <app-icon name="arrow-right" /></a>
+      </p>
+    </div>
+    <app-faq-list [faqs]="t.faqs" />
+  </div>
+</section>
+
+<app-final-cta placement="support_final" />

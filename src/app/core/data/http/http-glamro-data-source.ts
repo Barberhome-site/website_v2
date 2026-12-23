@@ -13,7 +13,6 @@ import {
   ProfessionalSummary,
   ServiceCategory,
   SubmitResult,
-  SupportRequest,
 } from '../../models/glamro.models';
 import { ConsentRecord } from '../../consent/consent.model';
 import { I18n } from '../../i18n/i18n.service';
@@ -84,10 +83,6 @@ export class HttpGlamroDataSource extends GlamroDataSource {
    */
   submitProfessionalApplication(_application: ProfessionalApplication): Observable<SubmitResult> {
     return throwError(() => new Error('professional applications endpoint not available yet'));
-  }
-
-  submitSupportRequest(_request: SupportRequest): Observable<SubmitResult> {
-    return throwError(() => new Error('support requests endpoint not available yet'));
   }
 
   /** TODO API : pas encore d'endpoint pour la preuve de consentement ; le choix reste enregistré dans le navigateur. */

@@ -1,0 +1,148 @@
+.section--tight-top {
+  padding-top: clamp(1.5rem, 1rem + 2vw, 3rem);
+}
+
+.help {
+  display: grid;
+  gap: 1.2rem;
+
+  @media (min-width: 940px) {
+    grid-template-columns: 1fr 1.25fr;
+    align-items: start;
+  }
+}
+
+/* ---------- WhatsApp ---------- */
+.wa-box {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.5rem, 1rem + 2vw, 2.4rem);
+  border-radius: calc(var(--radius-l) + 6px);
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+
+  h2 {
+    margin: 0;
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
+  }
+
+  p {
+    margin: 0;
+    font-weight: 500;
+  }
+
+  // Sur fond jaune, contour de focus noir.
+  :focus-visible {
+    outline-color: var(--c-on-accent);
+  }
+}
+
+.btn--xl {
+  width: 100%;
+  min-height: 68px;
+  font-size: 1.15rem;
+
+  app-icon {
+    width: 1.4em;
+    height: 1.4em;
+  }
+}
+
+/* ---------- Email ---------- */
+.mail {
+  padding: clamp(1.4rem, 1rem + 1.5vw, 2rem);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-l);
+  background: var(--c-card);
+}
+
+.mail__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.mail__topics {
+  margin: 1.3rem 0;
+  padding: 0;
+  border: 0;
+
+  legend {
+    margin-bottom: 0.5rem;
+    padding: 0;
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 1rem;
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--c-text);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+
+  &:hover,
+  &[aria-pressed='true'] {
+    border-color: var(--c-accent);
+    background: var(--c-accent);
+    color: var(--c-on-accent);
+  }
+}
+
+.mail__text {
+  min-height: 230px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.mail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.2rem;
+}
+
+.mail__status {
+  min-height: 1.4em;
+  margin: 0.8rem 0 0;
+  color: var(--c-accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* ---------- FAQ ---------- */
+.two {
+  display: grid;
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+
+  @media (min-width: 940px) {
+    grid-template-columns: 1fr 1.4fr;
+    align-items: start;
+  }
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.faq-links {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0;
+}

@@ -12,7 +12,6 @@ import {
   ProfessionalSummary,
   ServiceCategory,
   SubmitResult,
-  SupportRequest,
 } from '../../models/glamro.models';
 import { ConsentRecord } from '../../consent/consent.model';
 import { buildMockDataset, MockDataset } from './mock-data';
@@ -96,10 +95,6 @@ export class MockGlamroDataSource extends GlamroDataSource {
 
   submitProfessionalApplication(_application: ProfessionalApplication): Observable<SubmitResult> {
     return of<SubmitResult>({ ok: true, reference: 'DEMO-PRO' }).pipe(delay(600));
-  }
-
-  submitSupportRequest(_request: SupportRequest): Observable<SubmitResult> {
-    return of<SubmitResult>({ ok: true, reference: 'DEMO-SUP' }).pipe(delay(600));
   }
 
   recordConsent(_record: ConsentRecord): Observable<void> {
