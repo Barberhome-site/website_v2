@@ -30,7 +30,8 @@ const angularApp = new AngularNodeAppEngine();
  * Origines des photos des professionnels (bucket S3 du backend). La variable SITE_MEDIA_ORIGINS
  * (domaines séparés par des espaces) permet d'en ajouter, par exemple un CDN plus tard.
  */
-const MEDIA_ORIGINS = process.env['SITE_MEDIA_ORIGINS'] || 'https://glamro.s3.eu-south-1.amazonaws.com';
+const MEDIA_ORIGINS =
+  process.env['SITE_MEDIA_ORIGINS'] || 'https://glamro.s3.eu-south-1.amazonaws.com https://glamro-dev.s3.eu-south-1.amazonaws.com';
 
 /**
  * Domaines de test : aucune indexation sur *.vercel.app, y compris pour les pages rendues par le serveur

@@ -38,11 +38,18 @@ const get = (async (path: string, params: Any = {}) => {
     return { items: list, total: list.length, totalPages: list.length ? 1 : 0, page: params.page, pageSize: params.limit };
   }
   if (path === `/professionals/${A}/profile`) return {
-    id: A, firstName: 'Giulia', lastName: 'Rossi', bio: 'Parrucchiera da 10 anni.', avatarUrl: 'https://cdn.example/a.jpg', badges: ['VERIFIED_PRO'],
+    id: A, firstName: 'Giulia', lastName: 'Rossi', bio: 'Parrucchiera da 10 anni.', avatarUrl: 'https://cdn.example/a.jpg', badges: ['VERIFIED_PRO', 'NEW'],
     specializations: ['Balayage'], professionalTypes: ['HAIR_BARBER'], rating: { average: 4.666, count: 3, distribution: [] },
     serviceRadiusKm: 25, platformFeePct: 20, email: undefined,
     services: [{ serviceId: 's1', name: 'Taglio donna', category: 'CAPELLI', subcategory: 'TAGLIO_STYLING', durationMin: 45, clientPriceCents: 4500, currency: 'EUR', platformFeePct: 20 },
                { serviceId: 's7', name: 'Pacchetto sposa', category: 'PACCHETTI', subcategory: 'SPOSA', durationMin: 120, clientPriceCents: null, currency: 'EUR' }],
+    professionalProfileUrl: `https://redirect.glamro.it/professional/${A}`,
+    profileQrCodeUrl: 'https://glamro.s3.eu-south-1.amazonaws.com/u/qr/profile-QR.png',
+    portfolio: [
+      { id: 'p1', before: { url: 'https://glamro.s3.eu-south-1.amazonaws.com/p/1a.jpg', type: 'IMAGE' }, after: { url: 'https://glamro.s3.eu-south-1.amazonaws.com/p/1b.jpg', type: 'IMAGE' } },
+      { id: 'p2', before: { url: 'https://evil.example/x.jpg', type: 'IMAGE' }, after: null },
+      { id: 'p3', before: { url: 'https://glamro.s3.eu-south-1.amazonaws.com/p/3.mp4', type: 'VIDEO' }, after: null },
+    ],
     recentReviews: [{ id: 'r1', rating: 5, comment: 'Bravissima', createdAt: '2026-11-01T23:30:00.000Z', author: { firstName: 'Marta', lastName: 'Neri', fullName: 'Marta Neri' } }],
   };
   if (path.startsWith('/professionals/')) throw new UpstreamError(404, 'nf');
@@ -99,6 +106,14 @@ describe('site-api', () => {
     expect(profile).toMatchObject({ displayName: 'Giulia R.', citySlug: 'milano', specialtyLabel: 'Hairdresser / Barber' });
     expect(profile.reviewSummary).toEqual({ average: 4.7, count: 3 });
     expect(profile.reviews[0].authorDisplayName).toBe('Marta N.');
+    expect(profile.isNew).toBe(true);
+    expect(profile.bookingUrl).toBe(`https://redirect.glamro.it/professional/${A}`);
+    expect(profile.qrCodeUrl).toBe('https://glamro.s3.eu-south-1.amazonaws.com/u/qr/profile-QR.png');
+    // Seulement les images hébergées par GLAMRO (ni autre domaine, ni vidéo).
+    expect(profile.portfolio.map((p) => p.src)).toEqual([
+      'https://glamro.s3.eu-south-1.amazonaws.com/p/1a.jpg',
+      'https://glamro.s3.eu-south-1.amazonaws.com/p/1b.jpg',
+    ]);
     expect(await api.getProfessional('giulia-m', 'it')).toBeNull();
 
     const res = await handleSiteApi(api, '/site-api/professionals/' + A, new URLSearchParams('lang=it'));

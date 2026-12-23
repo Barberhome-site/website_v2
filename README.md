@@ -270,6 +270,11 @@ bios viennent de l'API, en italien.
   Captures dans `public/images/app/` (converties depuis `schermate_app` du mockup).
 - **Servizi** : un encadré par catégorie (`.probox`, photo alternée), avec ce qui est inclus, « Prenota nell'app » et
   « Scopri il servizio ». Page de chaque service allégée : ouverture, encadré photo + inclus, pros, villes, FAQ.
+- **Profil d'un professionnel** (mockup « Marco ») : portrait, badges Verificato / Nuovo su GLAMRO, nom, métier, présentation,
+  disponibilité, une seule action « Prenota … nell'app » ; services avec durée et prix, portfolio (photos S3 GLAMRO
+  seulement, 8 max), avis seulement s'il y en a, bande jaune avec le QR code du backend et les stores. Sur téléphone,
+  le bouton ouvre le lien public du profil (`professionalProfileUrl`, lien universel redirect.glamro.it) ; sur
+  ordinateur, il fait défiler jusqu'à la bande.
 - **Per professionisti** : logo GLAMRO Pro et stores de l'app Pro en haut et en bas, bande 100 % / 0 € / Tu, six points
   qui s'ouvrent au clic, un seul à la fois (le supplément client n'apparaît que sous « Costi »), quatre étapes
   avec WhatsApp et Fiscozen (`SITE.partners`), questions des professionnels. Plus de formulaire de candidature :

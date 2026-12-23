@@ -1,151 +1,143 @@
-@let t = i18n.d().profile;
+@let d = i18n.d();
+@let t = d.profile;
 @let lang = i18n.lang();
 @if (professional(); as p) {
+  <!-- Ouverture (mockup « Marco ») : portrait, badges, nom, métier et ville, présentation, disponibilité, une seule action -->
   <div class="page-head">
     <div class="container">
       <app-breadcrumbs [items]="crumbs()" />
-      <div class="profile-head">
-        <app-avatar [name]="p.displayName" [image]="p.profileImage" [size]="140" />
+      <div class="profile">
+        <app-media class="portrait" ratio="4 / 5" [src]="p.profileImage?.src" [alt]="p.displayName" position="50% 20%"
+                   icon="user" [priority]="true" sizes="(min-width: 860px) 420px, 100vw" />
         <div>
-          <h1 class="profile-head__name">{{ p.displayName }}</h1>
-          <p class="profile-head__role">{{ t.role | fmt: { label: p.specialtyLabel, city: p.cityName } }}</p>
-          <ul role="list" class="profile-head__meta">
+          <ul role="list" class="badges">
             @if (p.verified) {
-              <li class="badge badge--verified"><app-icon name="check-circle" /> {{ i18n.d().card.verified }}</li>
+              <li class="pill pill--white">{{ d.card.verified }}</li>
             }
-            @if (availability(); as a) {
-              <li class="badge"><app-icon name="calendar" /> {{ a }}</li>
+            @if (p.isNew) {
+              <li class="pill">{{ t.newBadge }}</li>
             }
-            <li class="badge"><app-icon name="pin" /> {{ p.serviceArea }}</li>
           </ul>
-          <div class="cta-row">
-            <button type="button" class="btn btn--primary" (click)="book()">{{ i18n.d().card.book }}</button>
-            <a class="btn btn--outline" routerLink="." fragment="servizi">{{ t.ctaServices }}</a>
-          </div>
-          <p class="small muted">{{ t.appNote }}</p>
+          <h1 class="profile__name">{{ p.displayName }}</h1>
+          <p class="profile__role">{{ t.role | fmt: { label: p.specialtyLabel, city: p.serviceArea } }}</p>
+          @if (p.bio) {
+            <p class="lead profile__bio">{{ p.bio }}</p>
+          }
+          @if (availability(); as a) {
+            <p class="profile__avail"><span class="profile__dot" aria-hidden="true"></span>{{ a }}</p>
+          }
+          <a class="btn btn--primary btn--xl profile__cta" [href]="bookHref()" rel="noopener" [attr.target]="bookTarget()"
+             (click)="onBook($event, 'profile_hero')">
+            {{ t.bookCta | fmt: { name: p.displayName } }}
+            @if (bookTarget()) {
+              <span class="visually-hidden">{{ d.common.newTab }}</span>
+            }
+          </a>
+          <p class="small muted profile__trust">
+            {{ t.trustLine }} ·
+            <a [routerLink]="'/fiducia' | lp: lang" fragment="verifica">{{ t.howVerify }}</a>
+          </p>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="container section">
-    <div class="two-col">
-      <div class="stack" style="--stack: 2.5rem">
-        <section aria-labelledby="about-title">
-          <h2 id="about-title">{{ t.skills }}</h2>
-          @if (p.bio) {
-            <p>{{ p.bio }}</p>
-          }
-          @if (p.skills.length) {
-            <ul class="chip-list">
-              @for (skill of p.skills; track skill) {
-                <li>{{ skill }}</li>
-              }
-            </ul>
-          }
-        </section>
-
-        <section id="servizi" aria-labelledby="svc-title">
-          <h2 id="svc-title">{{ t.services }}</h2>
-          <div class="table-scroll">
-            <table class="data-table">
-              <caption class="visually-hidden">{{ t.tableCaption | fmt: { name: p.displayName } }}</caption>
-              <thead>
-                <tr>
-                  <th scope="col">{{ t.colService }}</th>
-                  <th scope="col">{{ t.colDuration }}</th>
-                  <th scope="col">{{ t.colPrice }}</th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (svc of p.services; track svc.serviceSlug + svc.name) {
-                  <tr>
-                    <td>
-                      @if (svc.serviceSlug) {
-                        <a [routerLink]="['/servizi', svc.serviceSlug] | lp: lang">{{ svc.name }}</a>
-                      } @else {
-                        {{ svc.name }}
-                      }
-                    </td>
-                    <td>{{ svc.durationMinutes ? (t.minutes | fmt: { count: svc.durationMinutes }) : '—' }}</td>
-                    <td>{{ price(svc.priceFrom, svc.currency) ?? '—' }}</td>
-                  </tr>
-                }
-              </tbody>
-            </table>
-          </div>
-          <p class="small muted">{{ t.priceNote }}</p>
-        </section>
-
-        <section aria-labelledby="cond-title">
-          <h2 id="cond-title">{{ t.conditions }}</h2>
-          <ul class="check-list">
-            @for (c of p.conditions; track $index) {
-              <li>{{ c }}</li>
+  <!-- Services et prix -->
+  @if (p.services.length) {
+    <section class="section section--raised" aria-labelledby="svc-title">
+      <div class="container two">
+        <div>
+          <p class="eyebrow">{{ d.nav.services }}</p>
+          <h2 id="svc-title">{{ t.servicesTitle }}</h2>
+          <p class="lead">{{ t.servicesLead }}</p>
+        </div>
+        <div>
+          <ul role="list" class="menu">
+            @for (svc of p.services; track svc.serviceSlug + svc.name) {
+              <li>
+                <span>
+                  <b>{{ svc.name }}</b>
+                  <small>{{ details(svc.durationMinutes, svc.priceFrom, svc.currency) }}</small>
+                </span>
+                <a class="btn btn--outline btn--sm" [href]="bookHref()" rel="noopener" [attr.target]="bookTarget()"
+                   (click)="onBook($event, 'profile_service')">
+                  {{ d.card.book }}<span class="visually-hidden">: {{ svc.name }}</span>
+                </a>
+              </li>
             }
           </ul>
-          <p class="small muted">
-            {{ t.conditionsSee }} <a [routerLink]="'/termini' | lp: lang">{{ t.customerTerms }}</a>.
-          </p>
-        </section>
+          <p class="small muted menu__note">{{ t.priceNote }}</p>
+        </div>
+      </div>
+    </section>
+  }
 
-        <section aria-labelledby="rev-title">
-          <h2 id="rev-title">{{ t.reviews }}</h2>
-          <p class="small muted">{{ t.reviewsNote }}</p>
-          @if (p.reviews.length) {
+  <!-- Portfolio (photos chargées par le professionnel) -->
+  @if (p.portfolio.length) {
+    <section class="section" aria-labelledby="folio-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">{{ t.portfolioEyebrow }}</p>
+            <h2 id="folio-title">{{ t.portfolioTitle }}</h2>
+          </div>
+        </div>
+        <ul role="list" class="folio">
+          @for (photo of p.portfolio; track photo.src; let i = $index) {
+            <li>
+              <app-media ratio="1" [src]="photo.src" [alt]="t.portfolioAlt | fmt: { name: p.displayName, n: i + 1 }"
+                         icon="sparkle" sizes="(min-width: 1100px) 25vw, 50vw" />
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+  }
+
+  <!-- Avis : seulement s'il y en a (jamais d'étoiles sans vrais avis) -->
+  @if (p.reviews.length) {
+    <section class="section section--raised" aria-labelledby="rev-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="rev-title">{{ t.reviews }}</h2>
             @if (p.reviewSummary; as sum) {
               <p class="review-summary"><app-icon name="star" /> {{ t.reviewsSummary | fmt: { average: sum.average, count: sum.count } }}</p>
             }
-            <ul role="list" class="reviews">
-              @for (r of p.reviews; track r.id) {
-                <li class="card">
-                  <p class="reviews__meta"><strong>{{ r.authorDisplayName }}</strong> · {{ r.rating }}/5 · <time [attr.datetime]="r.date">{{ i18n.formatDate(r.date) }}</time></p>
-                  <p>{{ r.text }}</p>
-                </li>
-              }
-            </ul>
-          } @else {
-            <p>{{ t.noReviews }}</p>
+          </div>
+        </div>
+        <ul role="list" class="reviews">
+          @for (r of p.reviews; track r.id) {
+            <li class="card">
+              <p class="reviews__meta"><strong>{{ r.authorDisplayName }}</strong> · {{ r.rating }}/5 · <time [attr.datetime]="r.date">{{ i18n.formatDate(r.date) }}</time></p>
+              <p>{{ r.text }}</p>
+            </li>
           }
-        </section>
+        </ul>
+        <p class="small muted">{{ t.reviewsNote }}</p>
       </div>
+    </section>
+  }
 
-      <aside class="stack" style="--stack: 1rem">
-        <div class="card">
-          <h2 class="h3-like">{{ t.areas }}</h2>
-          <ul class="chip-list">
-            @for (area of p.areasServed; track area) {
-              <li>{{ area }}</li>
-            }
-          </ul>
-          <p class="small muted" style="margin: 1rem 0 0">
-            <a [routerLink]="['/dove-siamo', p.citySlug] | lp: lang">{{ t.cityLink | fmt: { city: p.cityName } }}</a>
-          </p>
-        </div>
-
-        <div class="card">
-          <h2 class="h3-like">{{ t.verification }}</h2>
-          <ul class="check-list">
-            @if (p.verification.identity) {
-              <li>{{ t.identity }}</li>
-            }
-            @if (p.verification.qualifications) {
-              <li>{{ t.qualifications }}</li>
-            }
-          </ul>
-          @if (verifiedSince(); as since) {
-            <p class="small muted">{{ t.verifiedSince | fmt: { date: since } }}</p>
-          }
-          <a class="small" [routerLink]="'/fiducia' | lp: lang" fragment="verifica">{{ t.howVerify }}</a>
-        </div>
-
-        <div class="card">
-          <h2 class="h3-like">{{ t.bookInApp }}</h2>
-          <app-store-buttons placement="professional_profile" />
-        </div>
-      </aside>
+  <!-- Bande jaune : QR et stores. Sur ordinateur, « Prenota … » fait défiler jusqu'ici. -->
+  <section class="band" aria-labelledby="getapp-title" data-app-download tabindex="-1">
+    <div class="container getapp">
+      <div>
+        <p class="eyebrow">{{ t.appEyebrow }}</p>
+        <h2 id="getapp-title" class="getapp__title">{{ t.appTitle | fmt: { name: p.displayName } }}</h2>
+        <p class="getapp__text">{{ (p.qrCodeUrl ? t.appTextQr : t.appText) | fmt: { name: p.displayName } }}</p>
+        <app-store-buttons app="client" placement="professional_profile" />
+      </div>
+      @if (p.qrCodeUrl) {
+        <img class="getapp__qr" [src]="p.qrCodeUrl" [alt]="t.qrAlt | fmt: { name: p.displayName }" width="200" height="200"
+             loading="lazy" decoding="async" />
+      }
     </div>
-  </div>
+  </section>
+
+  <p class="container small muted profile__city">
+    <a [routerLink]="['/dove-siamo', p.citySlug] | lp: lang">{{ t.cityLink | fmt: { city: p.cityName } }}</a>
+  </p>
 } @else {
   <app-not-found-view />
 }

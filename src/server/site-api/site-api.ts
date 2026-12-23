@@ -85,6 +85,14 @@ interface ApiProfile {
     clientPriceCents?: number | null;
     currency?: string | null;
   }[];
+  /** Lien public du profil (lien universel) et son QR code, calculés par le backend. */
+  professionalProfileUrl?: string | null;
+  profileQrCodeUrl?: string | null;
+  portfolio?: {
+    id: string;
+    before?: { url?: string | null; type?: string | null } | null;
+    after?: { url?: string | null; type?: string | null } | null;
+  }[];
   recentReviews?: {
     id: string;
     rating: number;
@@ -121,6 +129,27 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 /* ------------------------------------------------------------------ */
 
 /** Nom public : « Giulia M. ». Le nom de famille complet ne quitte jamais le serveur. */
+/** Hôtes des photos GLAMRO (S3 prod et dev) : seules ces images sont affichées, en https. */
+const MEDIA_HOSTS = ['glamro.s3.eu-south-1.amazonaws.com', 'glamro-dev.s3.eu-south-1.amazonaws.com'];
+/** Domaines du lien public des profils. */
+const PROFILE_LINK_HOSTS = ['redirect.glamro.it', 'dev.glamro.it', 'glamro.it'];
+
+/** L'URL si elle est en https sur un des hôtes donnés, sinon null. */
+export function safeUrl(url: string | null | undefined, hosts: readonly string[]): string | null {
+  if (!url) {
+    return null;
+  }
+  try {
+    const u = new URL(url);
+    return u.protocol === 'https:' && !u.port && hosts.includes(u.hostname) ? u.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Nombre maximal de photos du portfolio sur le site. */
+const PORTFOLIO_MAX = 8;
+
 export function publicName(firstName?: string | null, lastName?: string | null): string {
   const first = (firstName ?? '').trim();
   const initial = (lastName ?? '').trim().charAt(0).toUpperCase();
@@ -425,7 +454,16 @@ export function createSiteApi(get: UpstreamGet, cache = new TtlCache()): SiteApi
             ? { average: Math.round(rating.average * 10) / 10, count: rating.count }
             : null,
         reviews,
-        bookingUrl: null,
+        bookingUrl: safeUrl(profile.professionalProfileUrl, PROFILE_LINK_HOSTS),
+        qrCodeUrl: safeUrl(profile.profileQrCodeUrl, MEDIA_HOSTS),
+        portfolio: (profile.portfolio ?? [])
+          .flatMap((item) => [item.before, item.after])
+          .filter((m) => !m?.type || m.type === 'IMAGE')
+          .map((m) => safeUrl(m?.url, MEDIA_HOSTS))
+          .filter((src): src is string => !!src)
+          .slice(0, PORTFOLIO_MAX)
+          .map((src) => ({ src, alt: '' })),
+        isNew: (profile.badges ?? []).includes('NEW'),
       };
     },
 

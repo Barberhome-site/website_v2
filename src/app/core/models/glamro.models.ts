@@ -147,8 +147,17 @@ export interface ProfessionalProfile extends ProfessionalSummary {
   languages: string[];
   reviewSummary?: ReviewSummary | null;
   reviews: ProfessionalReview[];
-  /** Lien de réservation (deep link / universal link vers l'app). */
+  /**
+   * Lien public du profil (https://redirect.glamro.it/professional/<id>) : lien universel qui ouvre l'app
+   * clients sur le profil quand elle est installée, sinon une page qui mène aux stores.
+   */
   bookingUrl?: string | null;
+  /** QR code de ce lien (image PNG générée par le backend). */
+  qrCodeUrl?: string | null;
+  /** Photos du portfolio (avant/après aplaties), hébergées par GLAMRO. */
+  portfolio: ImageRef[];
+  /** Badge « Nuovo su GLAMRO » calculé par le backend. */
+  isNew: boolean;
 }
 
 export interface ProfessionalFilter {

@@ -200,6 +200,9 @@ export function buildMockDataset(today: string = todayIso(), lang: Lang = 'it'):
     reviewSummary: null,
     reviews: [],
     bookingUrl: null,
+    qrCodeUrl: null,
+    portfolio: [],
+    isNew: false,
   }));
 
   const cities: City[] = RAW_CITIES.map((c) => {

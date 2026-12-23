@@ -1,29 +1,163 @@
-.profile-head {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem 2rem;
-  align-items: flex-start;
+/* ---------- Ouverture ---------- */
+.profile {
+  display: grid;
+  gap: clamp(1.5rem, 1rem + 3vw, 4rem);
+  align-items: center;
+  margin-top: 1rem;
+
+  @media (min-width: 860px) {
+    grid-template-columns: minmax(0, 420px) 1fr;
+  }
 }
 
-.profile-head__name {
-  margin-bottom: 0.25rem;
+.portrait {
+  border-radius: 24px;
 }
 
-.profile-head__role {
-  font-size: var(--fs-lead);
-  margin-bottom: 0.75rem;
-}
-
-.profile-head__meta {
+.badges {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+  margin: 0 0 1.2rem;
+  padding: 0;
+  list-style: none;
 }
 
+.pill {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+
+  &--white {
+    background: var(--c-text);
+  }
+}
+
+.profile__name {
+  margin: 0;
+  max-width: none;
+  font-size: clamp(3rem, 2rem + 5vw, 6rem);
+  line-height: 0.95;
+}
+
+.profile__role {
+  margin: 0.8rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.profile__bio {
+  margin: 0.8rem 0 0;
+}
+
+.profile__avail {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 1.2rem 0 0;
+  font-weight: 600;
+}
+
+.profile__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.18);
+}
+
+.profile__cta {
+  max-width: 420px;
+  margin-top: 1.6rem;
+}
+
+.btn--xl {
+  width: 100%;
+  min-height: 68px;
+  font-size: 1.15rem;
+}
+
+.profile__trust {
+  margin: 0.9rem 0 0;
+}
+
+/* ---------- Services ---------- */
+.two {
+  display: grid;
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+
+  @media (min-width: 940px) {
+    grid-template-columns: 1fr 1.25fr;
+    align-items: start;
+  }
+
+  h2 {
+    margin: 0;
+  }
+
+  .lead {
+    margin-top: 1rem;
+  }
+}
+
+.menu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--c-border);
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--c-border);
+  }
+
+  b {
+    display: block;
+    font-size: 1.05rem;
+  }
+
+  small {
+    color: var(--c-muted);
+  }
+
+  .btn {
+    flex: none;
+  }
+}
+
+.menu__note {
+  margin: 1rem 0 0;
+}
+
+/* ---------- Portfolio ---------- */
+.folio {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  app-media {
+    border-radius: var(--radius-l);
+  }
+}
+
+/* ---------- Avis ---------- */
 .review-summary {
   display: flex;
   align-items: center;
   gap: 0.4rem;
+  margin: 0.5rem 0 0;
   font-weight: 700;
 
   app-icon {
@@ -34,10 +168,71 @@
 .reviews {
   display: grid;
   gap: 0.75rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
 }
 
 .reviews__meta {
+  margin-bottom: 0.4rem;
   font-size: var(--fs-small);
   color: var(--c-muted);
-  margin-bottom: 0.4rem;
+}
+
+/* ---------- Bande jaune ---------- */
+.band {
+  padding-block: clamp(3rem, 2rem + 4.5vw, 6.5rem);
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+  scroll-margin-top: var(--header-h);
+
+  &:focus {
+    outline: none;
+  }
+
+  .eyebrow {
+    color: var(--c-on-accent);
+  }
+
+  :focus-visible {
+    outline-color: var(--c-on-accent);
+  }
+}
+
+.getapp {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+
+  @media (min-width: 800px) {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+.getapp__title {
+  max-width: 14ch;
+  margin: 0 0 1rem;
+}
+
+.getapp__text {
+  max-width: 36ch;
+  margin: 0 0 1.6rem;
+  font-weight: 600;
+}
+
+// Le QR ne sert qu'à l'écran d'un ordinateur.
+.getapp__qr {
+  width: 200px;
+  height: 200px;
+  padding: 10px;
+  border-radius: 20px;
+  background: #fff;
+
+  @media (max-width: 799px) {
+    display: none;
+  }
+}
+
+.profile__city {
+  margin-block: 1.5rem;
 }
