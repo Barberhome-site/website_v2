@@ -238,6 +238,8 @@ export const EN: Dict = {
     title: 'Your next appointment comes to you.',
   },
   home: {
+    /** Bande défilante décorative sous l'ouverture. */
+    marquee: ['Hair', 'Make-up', 'Beauty treatments', 'Massages', 'At home', 'At the office', 'At the hotel'],
     howEyebrow: 'Three steps',
     whereEyebrow: 'Map',
     prosEyebrow: 'Near you',

@@ -24,6 +24,17 @@
   </div>
 </section>
 
+<!-- Bande défilante décorative (catégories et lieux), masquée aux lecteurs d'écran -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    @for (copy of [0, 1, 2, 3]; track copy) {
+      @for (word of t.home.marquee; track $index) {
+        <span>{{ word }}</span>
+      }
+    }
+  </div>
+</div>
+
 <!-- VIDEO : chargée seulement au clic (section masquée tant que le fichier n'est pas configuré) -->
 @if (site.video.src) {
   <section id="video" class="section section--tight video-section" [attr.aria-label]="t.home.videoTitle" tabindex="-1">

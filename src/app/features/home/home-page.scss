@@ -65,6 +65,39 @@
   margin-top: 1.4rem;
 }
 
+/* ---------------- Bande défilante ---------------- */
+.marquee {
+  overflow: hidden;
+  padding: 1rem 0;
+  border-block: 1px solid var(--c-border);
+  white-space: nowrap;
+}
+
+.marquee__track {
+  display: inline-flex;
+  width: max-content;
+
+  span {
+    padding: 0 1.4rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 1rem + 0.8vw, 1.7rem);
+    text-transform: uppercase;
+    color: var(--c-text);
+
+    // Pastille jaune entre deux mots.
+    &::after {
+      content: '';
+      display: inline-block;
+      width: 0.5em;
+      height: 0.5em;
+      margin-left: 2.8rem;
+      border-radius: 50%;
+      background: var(--c-accent);
+      vertical-align: middle;
+    }
+  }
+}
+
 /* ---------------- Vidéo ---------------- */
 .video-section {
   padding-top: clamp(1rem, 0.5rem + 2vw, 2.5rem);
@@ -232,5 +265,39 @@
       border-bottom: 3px solid var(--c-accent);
       transform: rotate(-45deg);
     }
+  }
+}
+
+/* ---------------- Animations (transform et opacity, voir styles/_motion.scss) ---------------- */
+@media (prefers-reduced-motion: no-preference) {
+  // Ouverture : la photo se pose (léger zoom arrière), le texte monte en cascade, le trait jaune s'étire.
+  .hero__bg {
+    animation: g-zoom 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .hero__inner > * {
+    animation: g-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .hero__inner > .accent-rule {
+    animation: g-grow 0.7s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    transform-origin: left;
+  }
+
+  .hero__positioning {
+    animation-delay: 0.25s;
+  }
+
+  .hero__lead {
+    animation-delay: 0.35s;
+  }
+
+  .hero__ctas,
+  .hero__stores {
+    animation-delay: 0.45s;
+  }
+
+  .marquee__track {
+    animation: g-slide 38s linear infinite;
   }
 }

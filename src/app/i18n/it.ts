@@ -241,6 +241,8 @@ export const IT = {
     title: 'Il tuo prossimo appuntamento viene da te.',
   },
   home: {
+    /** Bande défilante décorative sous l'ouverture. */
+    marquee: ['Capelli', 'Make-up', 'Estetica', 'Massaggi', 'A casa', 'In ufficio', 'In hotel'],
     howEyebrow: 'Tre passi',
     whereEyebrow: 'Mappa',
     prosEyebrow: 'Vicino a te',

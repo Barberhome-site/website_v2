@@ -15,6 +15,7 @@ import { AnalyticsService } from './core/analytics/analytics.service';
 import { ConsentService } from './core/consent/consent.service';
 import { I18n } from './core/i18n/i18n.service';
 import { LangPreference } from './core/i18n/lang-preference.service';
+import { RevealService } from './core/motion/reveal.service';
 import { BookingDialog } from './layout/booking/booking-dialog';
 import { ConsentBanner } from './layout/consent/consent-banner';
 import { ConsentPreferences } from './layout/consent/consent-preferences';
@@ -67,9 +68,11 @@ export class App {
     const consent = inject(ConsentService);
     // Lecture du consentement APRÈS l'hydratation : le HTML serveur et client restent identiques.
     const langPref = inject(LangPreference);
+    const reveal = inject(RevealService);
     afterNextRender(() => {
       consent.init();
       langPref.init();
+      reveal.init();
     });
 
     let firstNavigation = true;

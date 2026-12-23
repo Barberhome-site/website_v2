@@ -53,6 +53,7 @@
 }
 
 .vt__icon {
+  position: relative;
   display: grid;
   place-items: center;
   width: 88px;
@@ -83,5 +84,22 @@
       border-top-width: 13px;
       border-bottom-width: 13px;
     }
+  }
+}
+
+// Onde jaune autour du bouton lecture (transform et opacity seulement).
+@media (prefers-reduced-motion: no-preference) {
+  .vt__icon::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--c-accent);
+    z-index: -1;
+    animation: g-ping 1.8s ease-out infinite;
+  }
+
+  .vt__icon {
+    isolation: isolate;
   }
 }

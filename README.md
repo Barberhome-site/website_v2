@@ -261,6 +261,10 @@ bios viennent de l'API, en italien.
 - **Encadrés « App GLAMRO »** (`shared/components/app-promo`) : `<app-app-strip [title]>` (bande avec badges entre
   deux sections) et `<app-final-cta>` (section finale « Il tuo prossimo appuntamento viene da te. »). La section finale
   porte `data-app-download` : sur ordinateur, « Scarica l'app » y fait défiler (sinon, footer).
+- **Animations légères** (`styles/_motion.scss`, `core/motion/RevealService`) : transform et opacity seulement,
+  coupées si « réduire les animations » est activé. Ouverture de l'accueil (zoom de la photo, texte en cascade, trait
+  jaune), bande défilante, onde du bouton vidéo, en-têtes des pages, et apparition des blocs au défilement. Les blocs
+  déjà visibles au chargement ne sont jamais masqués, et sans JavaScript tout reste visible.
 - **Barre du bas (mobile, < 768 px)** : `layout/dock`, « Scarica l'app » (store selon le téléphone, nouvel onglet) et
   WhatsApp avec un message déjà écrit (`whatsappLink()` dans `site.config.ts`).
 - **Réservation** : bouton « Prenota » → popup vers l'App Store / Google Play selon l'appareil ; icône profil sur chaque carte.
