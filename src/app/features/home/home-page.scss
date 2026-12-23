@@ -133,7 +133,15 @@
 
 /* ---------------- Servizi ---------------- */
 .services-grid {
-  --grid-min: 240px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1rem;
+
+  // Téléphone : deux cartes par ligne, comme le mockup.
+  @media (max-width: 700px) {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
 }
 
 /* ---------------- Carosello ---------------- */

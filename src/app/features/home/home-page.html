@@ -35,6 +35,28 @@
   </section>
 }
 
+<!-- SERVIZI : cartes carrées, juste après la vidéo comme dans le mockup -->
+<section class="section section--tight" aria-labelledby="services-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">{{ t.nav.services }}</p>
+        <h2 id="services-title">{{ t.home.servicesTitle }}</h2>
+      </div>
+      <a class="link-arrow" [routerLink]="'/servizi' | lp: lang">{{ t.home.servicesAll }} <app-icon name="arrow-right" /></a>
+    </div>
+    @if (services().status === 'error') {
+      <p class="alert alert--error" role="alert"><app-icon name="alert" />{{ t.home.servicesError }}</p>
+    } @else {
+      <ul role="list" class="services-grid">
+        @for (service of services().value; track service.slug) {
+          <li><app-service-card [service]="service" /></li>
+        }
+      </ul>
+    }
+  </div>
+</section>
+
 <!-- 3. COME FUNZIONA -->
 <section class="section" aria-labelledby="how-title">
   <div class="container">
@@ -52,25 +74,6 @@
         </li>
       }
     </ol>
-  </div>
-</section>
-
-<!-- 4. SERVIZI ATTIVI -->
-<section class="section section--tight" aria-labelledby="services-title">
-  <div class="container">
-    <div class="section-head">
-      <h2 id="services-title">{{ t.home.servicesTitle }}</h2>
-      <a class="link-arrow" [routerLink]="'/servizi' | lp: lang">{{ t.home.servicesAll }} <app-icon name="arrow-right" /></a>
-    </div>
-    @if (services().status === 'error') {
-      <p class="alert alert--error" role="alert"><app-icon name="alert" />{{ t.home.servicesError }}</p>
-    } @else {
-      <ul role="list" class="grid services-grid">
-        @for (service of services().value; track service.slug) {
-          <li><app-service-card [service]="service" /></li>
-        }
-      </ul>
-    }
   </div>
 </section>
 
