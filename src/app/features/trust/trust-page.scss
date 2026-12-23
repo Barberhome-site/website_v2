@@ -1,0 +1,108 @@
+.section--tight-top {
+  padding-top: clamp(1.5rem, 1rem + 2vw, 3rem);
+}
+
+.trio {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  .card {
+    padding: 1.6rem;
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-l);
+    background: var(--c-card);
+    // L'ancre arrive sous le header fixe.
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+
+  h2 {
+    margin: 0 0 0.6rem;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.trio__num {
+  display: block;
+  margin-bottom: 1.2rem;
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--c-accent);
+}
+
+.two {
+  display: grid;
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+
+  @media (min-width: 940px) {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.checklist {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding-left: 1.9rem;
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.42em;
+      width: 1.05rem;
+      height: 0.55rem;
+      border-left: 3px solid var(--c-accent);
+      border-bottom: 3px solid var(--c-accent);
+      transform: rotate(-45deg);
+    }
+  }
+}
+
+.wa-box {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.5rem, 1rem + 2vw, 2.4rem);
+  border-radius: calc(var(--radius-l) + 6px);
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+
+  h2 {
+    margin: 0;
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
+  }
+
+  p {
+    margin: 0;
+    font-weight: 500;
+  }
+}
+
+.wa-box__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+// Sur fond jaune, le contour de focus jaune serait invisible : il passe en noir.
+.wa-box :focus-visible {
+  outline-color: var(--c-on-accent);
+}

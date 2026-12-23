@@ -93,6 +93,17 @@
   }
 }
 
+// Bouton noir, pour les encadrés jaunes (mockup « btn k »).
+.btn--dark {
+  background: var(--c-on-accent);
+  color: var(--c-text);
+
+  &:hover:not([disabled]) {
+    background: #222;
+    color: var(--c-text);
+  }
+}
+
 // Bouton icône sans fond ni bordure (menu, fermeture).
 .btn--bare,
 .btn--bare:hover:not([disabled]) {

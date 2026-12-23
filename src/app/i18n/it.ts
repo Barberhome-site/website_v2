@@ -419,54 +419,28 @@ export const IT = {
       'Cerchi nella tua zona, scegli il professionista, prenoti e paghi nell\'app. Ecco come funziona GLAMRO, passo per passo.',
   },
   trust: {
-    title: 'Fiducia e sicurezza',
-    lead: 'Su GLAMRO trovi solo professionisti verificati prima della pubblicazione. Prenoti e paghi nell\'app, le recensioni sui professionisti vengono da clienti che hanno prenotato, e un team di assistenza gestisce domande e reclami.',
-    verification: {
-      title: 'Come verifichiamo i professionisti',
-      answer: 'Ogni profilo viene controllato prima della pubblicazione.',
-      items: ['Identità, tramite documento.', 'Partita IVA.', 'Documenti richiesti per la categoria: per parrucchieri ed estetiste anche un salone o centro con SCIA, proprio o di appoggio.'],
-      placeholder: 'Controlliamo i documenti entro 24 ore lavorative. Un profilo diventa prenotabile solo dopo la verifica.',
-    },
-    payments: {
-      title: 'Pagamenti',
-      answer: 'Registri la carta quando prenoti e paghi nell\'app solo a servizio svolto; non servono contanti.',
-      text: 'I dati della carta sono gestiti da Stripe, fornitore di pagamento autorizzato, e non vengono memorizzati da GLAMRO.',
-      placeholder: 'Paghi con carta di credito o di debito. Il prezzo che vedi è quello che paghi. GLAMRO incassa in nome e per conto del professionista.',
-    },
-    reviews: {
-      title: 'Recensioni',
-      answer: 'Su GLAMRO le recensioni le possono scrivere solo i clienti.',
-      items: [{ label: 'Recensioni sui professionisti', text: 'raccolte solo dopo un servizio prenotato e pagato su GLAMRO e mostrate nel profilo del professionista.' }],
-      noFake: 'Non pubblichiamo recensioni scritte da noi né punteggi inventati.',
-      placeholder: 'Le recensioni devono essere veritiere e coerenti con il servizio ricevuto. GLAMRO rimuove le recensioni ingiuriose, offensive o false.',
-    },
-    ranking: {
-      title: 'Come ordiniamo i risultati',
-      answer: 'I risultati sono ordinati in base alla vicinanza, al servizio richiesto e alla disponibilità.',
-      text: 'Oggi non ci sono posizioni a pagamento.',
-      placeholder: 'Il rifiuto di una richiesta da parte del professionista non incide sulla sua posizione nei risultati.',
-    },
-    support: {
-      title: 'Assistenza',
-      answer: 'Puoi contattarci prima, durante e dopo il servizio.',
-      text: 'Scrivici dall\'app o dalla pagina',
-      link: 'Assistenza',
-      placeholder: 'Canali ufficiali: dall\'app, su WhatsApp al +39 392 366 1225 o via email a contact@glamro.it.',
-    },
-    safety: {
-      title: 'Sicurezza',
-      answer: 'Proteggiamo clienti e professionisti con regole chiare.',
-      items: [
-        'Il sito non mostra mai indirizzi o posizioni precise dei professionisti.',
-        'L\'indirizzo del cliente è condiviso solo con il professionista che ha accettato la prenotazione.',
-        'Comunicazioni e pagamenti restano tracciati nell\'app.',
-      ],
-    },
-    complaints: {
-      title: 'Reclami',
-      answer: 'Se qualcosa non va, scrivici dall\'app, su WhatsApp o a contact@glamro.it, il prima possibile.',
-      placeholder: 'Ti confermiamo la ricezione entro 2 giorni lavorativi e ti diamo l\'esito per iscritto entro 15 giorni lavorativi.',
-    },
+    eyebrow: 'Sicurezza',
+    heading: 'Prenoti in tranquillità.',
+    lead: 'Profili verificati, pagamento nell\'app e un team che risponde.',
+    /** Trois cartes ; leurs ancres (verifica, pagamenti, assistenza) sont utilisées ailleurs sur le site. */
+    cards: [
+      { title: 'Professionisti verificati', text: 'Controlliamo identità, partita IVA e requisiti di ogni professionista entro 24 ore lavorative. Un profilo è prenotabile solo dopo la verifica.' },
+      { title: 'Paghi a servizio svolto', text: 'Paghi nell\'app con carta, senza contanti. I dati della carta sono gestiti da Stripe, fornitore di pagamento autorizzato, e non vengono memorizzati da GLAMRO.' },
+      { title: 'Un team che risponde', text: 'Prima, durante e dopo il servizio: dall\'app, su WhatsApp o via email.' },
+    ],
+    dataEyebrow: 'Sicurezza',
+    dataTitle: 'I tuoi dati restano tuoi.',
+    dataItems: [
+      'Il sito non mostra mai indirizzi o posizioni precise dei professionisti.',
+      'L\'indirizzo del cliente è condiviso solo con il professionista che ha accettato la prenotazione.',
+      'Comunicazioni e pagamenti restano tracciati nell\'app.',
+      'Non pubblichiamo recensioni scritte da noi né punteggi inventati.',
+    ],
+    /** Ancre « ordinamento » (lien depuis l'accueil). */
+    ranking: 'Risultati ordinati per vicinanza, servizio richiesto e disponibilità: oggi non ci sono posizioni a pagamento.',
+    helpTitle: 'Hai un dubbio prima di prenotare?',
+    helpText: 'Scrivici: ti risponde una persona del team GLAMRO.',
+    rules: 'Leggi tutte le regole',
     seoDescription:
       'Come GLAMRO verifica i professionisti, gestisce pagamenti e recensioni, ordina i risultati e assiste clienti e professionisti.',
   },

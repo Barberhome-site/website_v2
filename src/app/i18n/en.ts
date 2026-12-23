@@ -416,55 +416,30 @@ export const EN: Dict = {
       'Search your area, choose the professional, book and pay in the app. Here is how GLAMRO works, step by step.',
   },
   trust: {
-    title: 'Trust & safety',
-    lead: 'On GLAMRO you only find professionals verified before publication. You book and pay in the app, reviews of professionals come from clients who booked, and a support team handles questions and complaints.',
-    verification: {
-      title: 'How we verify professionals',
-      answer: 'Every profile is checked before publication.',
-      items: ['Identity, with an ID document.', 'VAT number.', 'Documents required for the category: for hairdressers and beauticians, also a salon or centre with a SCIA (start-of-business notice), their own or one they work with.'],
-      placeholder: 'We check the documents within 24 working hours. A profile can only be booked once it has been verified.',
-    },
-    payments: {
-      title: 'Payments',
-      answer: 'You register your card when you book and pay in the app only once the service is done; no cash needed.',
-      text: 'Card details are handled by Stripe, an authorised payment provider, and are not stored by GLAMRO.',
-      placeholder: 'You pay by credit or debit card. The price you see is the price you pay. GLAMRO collects payment in the name and on behalf of the professional.',
-    },
-    reviews: {
-      title: 'Reviews',
-      answer: 'On GLAMRO, only clients can write reviews.',
-      items: [{ label: 'Reviews of professionals', text: 'collected only after a service booked and paid for on GLAMRO, and shown on the professional\'s profile.' }],
-      noFake: 'We do not publish reviews written by us or made-up scores.',
-      placeholder: 'Reviews must be truthful and consistent with the service received. GLAMRO removes abusive, offensive or false reviews.',
-    },
-    ranking: {
-      title: 'How we sort results',
-      answer: 'Results are sorted by distance, requested service and availability.',
-      text: 'There are no paid positions today.',
-      placeholder: 'A professional turning down a request does not affect their position in the results.',
-    },
-    support: {
-      title: 'Support',
-      answer: 'You can contact us before, during and after the service.',
-      text: 'Write to us from the app or from the',
-      link: 'Help page',
-      placeholder: 'Official channels: the app, WhatsApp on +39 392 366 1225 or an email to contact@glamro.it.',
-    },
-    safety: {
-      title: 'Safety',
-      answer: 'We protect clients and professionals with clear rules.',
-      items: [
-        'The site never shows professionals\' addresses or precise locations.',
-        'The client\'s address is only shared with the professional who accepted the booking.',
-        'Communications and payments remain tracked in the app.',
-      ],
-    },
-    complaints: {
-      title: 'Complaints',
-      answer: 'If something goes wrong, write to us from the app, on WhatsApp or at contact@glamro.it, as soon as possible.',
-      placeholder: 'We confirm receipt within 2 working days and give you a written outcome within 15 working days.',
-    },
-    seoDescription: 'How GLAMRO verifies professionals, handles payments and reviews, sorts results and supports clients and professionals.',
+    eyebrow: 'Safety',
+    heading: 'Book with peace of mind.',
+    lead: 'Verified profiles, payment in the app and a team that answers.',
+    /** Trois cartes ; leurs ancres (verifica, pagamenti, assistenza) sont utilisées ailleurs sur le site. */
+    cards: [
+      { title: 'Verified professionals', text: 'We check the identity, VAT number and requirements of every professional within 24 working hours. A profile can be booked only after verification.' },
+      { title: 'Pay once the service is done', text: 'You pay in the app by card, no cash needed. Card details are handled by Stripe, an authorised payment provider, and are not stored by GLAMRO.' },
+      { title: 'A team that answers', text: 'Before, during and after the service: from the app, on WhatsApp or by email.' },
+    ],
+    dataEyebrow: 'Safety',
+    dataTitle: 'Your data stays yours.',
+    dataItems: [
+      'The site never shows professionals\' addresses or precise locations.',
+      'The client\'s address is shared only with the professional who accepted the booking.',
+      'Messages and payments stay tracked in the app.',
+      'We never publish reviews written by us or made-up scores.',
+    ],
+    /** Ancre « ordinamento » (lien depuis l'accueil). */
+    ranking: 'Results are ordered by distance, requested service and availability: there are no paid positions today.',
+    helpTitle: 'Not sure about something before booking?',
+    helpText: 'Message us: a person from the GLAMRO team will answer.',
+    rules: 'Read all the rules',
+    seoDescription:
+      'How GLAMRO verifies professionals, handles payments and reviews, sorts results and supports clients and professionals.',
   },
   support: {
     title: 'Help',

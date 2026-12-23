@@ -1,0 +1,62 @@
+@let d = i18n.d();
+@let t = d.trust;
+@let lang = i18n.lang();
+<div class="page-head">
+  <div class="container">
+    <app-breadcrumbs [items]="crumbs" />
+    <p class="eyebrow">{{ t.eyebrow }}</p>
+    <h1>{{ t.heading }}</h1>
+    <p class="lead">{{ t.lead }}</p>
+  </div>
+</div>
+
+<!-- Trois cartes numérotées -->
+<section class="section section--tight-top" [attr.aria-label]="t.eyebrow">
+  <div class="container">
+    <ul role="list" class="trio">
+      @for (card of t.cards; track $index; let i = $index) {
+        <li class="card" [id]="cardIds[i]">
+          <span class="trio__num" aria-hidden="true">0{{ i + 1 }}</span>
+          <h2 class="h3-like">{{ card.title }}</h2>
+          <p class="muted">{{ card.text }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- Données -->
+<section class="section section--raised" aria-labelledby="data-title">
+  <div class="container two">
+    <div>
+      <p class="eyebrow">{{ t.dataEyebrow }}</p>
+      <h2 id="data-title">{{ t.dataTitle }}</h2>
+    </div>
+    <ul role="list" class="checklist">
+      @for (item of t.dataItems; track $index) {
+        <li>{{ item }}</li>
+      }
+      <li id="ordinamento">{{ t.ranking }}</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Encadré jaune : WhatsApp et règles -->
+<section class="section" aria-labelledby="help-title">
+  <div class="container">
+    <div class="wa-box">
+      <h2 id="help-title">{{ t.helpTitle }}</h2>
+      <p>{{ t.helpText }}</p>
+      <div class="wa-box__actions">
+        <a class="btn btn--dark" [href]="whatsappHref()" target="_blank" rel="noopener">
+          <app-icon name="whatsapp" [strokeWidth]="2" />
+          {{ d.common.whatsappCta }}
+          <span class="visually-hidden">{{ d.common.newTab }}</span>
+        </a>
+        <a class="btn btn--dark" [routerLink]="'/cancellazioni-rimborsi' | lp: lang">{{ t.rules }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<app-final-cta placement="trust_final" />
