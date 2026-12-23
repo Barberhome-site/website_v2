@@ -242,8 +242,21 @@
   }
 }
 
+.cm__backdrop {
+  display: none;
+}
+
 /* Mobile : la liste reste visible, le panneau s'ouvre depuis le bas. */
 @media (max-width: 959.98px) {
+  .cm__backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 899;
+    background: rgba(0, 0, 0, 0.45);
+    animation: cm-fade 220ms var(--ease);
+  }
+
   .cm__panel {
     position: fixed;
     inset: auto 0 0 0;
@@ -260,5 +273,17 @@
 @keyframes sheet-up {
   from {
     transform: translateY(100%);
+  }
+}
+
+@keyframes cm-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm__backdrop {
+    animation: none;
   }
 }

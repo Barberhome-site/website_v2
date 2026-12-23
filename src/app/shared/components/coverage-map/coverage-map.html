@@ -77,6 +77,8 @@
       </div>
 
       @if (selectedCluster(); as city) {
+        <!-- Mobile : voile derrière le panneau ; un appui en dehors du panneau le ferme. -->
+        <div class="cm__backdrop" aria-hidden="true" (click)="closePanel()"></div>
         <section class="cm__panel" aria-labelledby="cm-panel-title" (keydown.escape)="closePanel()">
           <header class="cm__panel-head">
             <h3 id="cm-panel-title" #panelHeading tabindex="-1">
