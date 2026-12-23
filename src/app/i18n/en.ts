@@ -293,6 +293,8 @@ export const EN: Dict = {
     lead: 'With GLAMRO you book verified professionals for hair (beard included), make-up, beauty treatments and massages, at home or wherever you like. Here you only find services that can actually be booked today.',
     listTitle: 'Service categories',
     error: 'Services are not available right now. Please try again later.',
+    bookCta: 'Book in the app',
+    moreCta: 'Discover the service',
     findCta: 'Find the service in your area',
     howCta: 'How it works',
     seoDescription:
@@ -304,8 +306,6 @@ export const EN: Dict = {
     seoDescription: '{description} at home with GLAMRO verified professionals.',
     seoAvailable: 'Available in {cities}.',
     includes: 'What\'s included',
-    audience: 'Who it\'s for',
-    conditions: 'Conditions',
     citiesTitle: 'Cities where it\'s available',
     noCities: 'This service cannot currently be booked in any city.',
     notListed: 'Your city isn\'t listed?',

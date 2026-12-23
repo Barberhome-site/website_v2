@@ -208,64 +208,13 @@
   color: var(--c-accent);
 }
 
-/* ---------------- Per professionisti ---------------- */
-.probox {
-  display: grid;
-  overflow: hidden;
-  border: 1px solid var(--c-border);
-  border-radius: calc(var(--radius-l) + 6px);
-  background: var(--c-card);
-
-  @media (min-width: 940px) {
-    grid-template-columns: 1fr 1.1fr;
-  }
-}
-
-.probox__media {
-  min-height: 280px;
-  height: 100%;
-}
-
-.probox__body {
-  padding: clamp(1.6rem, 1rem + 3vw, 3.5rem);
-
-  h2 {
-    margin: 0;
-  }
-}
-
+/* ---------------- Per professionisti (encadré global .probox) ---------------- */
 .probox__logo {
   display: block;
   width: 64px;
   height: 64px;
   margin-bottom: 1.2rem;
   border-radius: 14px;
-}
-
-.checklist {
-  display: grid;
-  gap: 0.6rem;
-  margin: 1.4rem 0 1.8rem;
-  padding: 0;
-  list-style: none;
-
-  li {
-    position: relative;
-    padding-left: 1.9rem;
-
-    // Coche jaune dessinée en CSS.
-    &::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0.42em;
-      width: 1.05rem;
-      height: 0.55rem;
-      border-left: 3px solid var(--c-accent);
-      border-bottom: 3px solid var(--c-accent);
-      transform: rotate(-45deg);
-    }
-  }
 }
 
 /* ---------------- Animations (transform et opacity, voir styles/_motion.scss) ---------------- */

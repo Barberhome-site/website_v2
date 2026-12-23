@@ -296,6 +296,8 @@ export const IT = {
     lead: 'Con GLAMRO prenoti professionisti verificati per capelli (anche barba), make-up, estetica e massaggi, a casa tua o dove preferisci. Qui trovi solo i servizi realmente prenotabili oggi.',
     listTitle: 'Categorie di servizio',
     error: 'I servizi non sono disponibili in questo momento. Riprova più tardi.',
+    bookCta: 'Prenota nell\'app',
+    moreCta: 'Scopri il servizio',
     findCta: 'Trova il servizio nella tua zona',
     howCta: 'Come funziona',
     seoDescription:
@@ -307,8 +309,6 @@ export const IT = {
     seoDescription: '{description} a domicilio con professionisti verificati GLAMRO.',
     seoAvailable: 'Disponibile a {cities}.',
     includes: 'Cosa include',
-    audience: 'Per chi è',
-    conditions: 'Condizioni',
     citiesTitle: 'Città in cui è attivo',
     noCities: 'Al momento il servizio non è prenotabile in nessuna città.',
     notListed: 'La tua città non c\'è?',

@@ -268,6 +268,8 @@ bios viennent de l'API, en italien.
 - **Come funziona** : quatre étapes (Cerca, Scegli, Prenota, Rilassati) ; sur ordinateur, téléphone fixe à gauche dont
   la capture suit l'étape au centre de l'écran et ligne jaune de progression ; sur téléphone, capture sous chaque étape.
   Captures dans `public/images/app/` (converties depuis `schermate_app` du mockup).
+- **Servizi** : un encadré par catégorie (`.probox`, photo alternée), avec ce qui est inclus, « Prenota nell'app » et
+  « Scopri il servizio ». Page de chaque service allégée : ouverture, encadré photo + inclus, pros, villes, FAQ.
 - **Per professionisti** : logo GLAMRO Pro et stores de l'app Pro en haut et en bas, bande 100 % / 0 € / Tu, six points
   qui s'ouvrent au clic, un seul à la fois (le supplément client n'apparaît que sous « Costi »), quatre étapes
   avec WhatsApp et Fiscozen (`SITE.partners`), questions des professionnels. Plus de formulaire de candidature :

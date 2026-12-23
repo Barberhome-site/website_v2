@@ -51,32 +51,6 @@
   }
 }
 
-.checklist {
-  display: grid;
-  gap: 0.7rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    position: relative;
-    padding-left: 1.9rem;
-    scroll-margin-top: calc(var(--header-h) + 1rem);
-
-    &::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0.42em;
-      width: 1.05rem;
-      height: 0.55rem;
-      border-left: 3px solid var(--c-accent);
-      border-bottom: 3px solid var(--c-accent);
-      transform: rotate(-45deg);
-    }
-  }
-}
-
 .wa-box {
   display: grid;
   gap: 1rem;
