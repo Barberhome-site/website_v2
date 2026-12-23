@@ -1,17 +1,15 @@
 import { Injectable, inject } from '@angular/core';
-import { Observable, delay, of } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { GlamroDataSource } from '../glamro-data-source';
 import {
   AvailabilityQuery,
   AvailabilityResult,
   City,
   CityCluster,
-  ProfessionalApplication,
   ProfessionalFilter,
   ProfessionalProfile,
   ProfessionalSummary,
   ServiceCategory,
-  SubmitResult,
 } from '../../models/glamro.models';
 import { ConsentRecord } from '../../consent/consent.model';
 import { buildMockDataset, MockDataset } from './mock-data';
@@ -91,10 +89,6 @@ export class MockGlamroDataSource extends GlamroDataSource {
       date: query.date,
     }).map(toSummary);
     return of({ status: 'ok', city, professionals });
-  }
-
-  submitProfessionalApplication(_application: ProfessionalApplication): Observable<SubmitResult> {
-    return of<SubmitResult>({ ok: true, reference: 'DEMO-PRO' }).pipe(delay(600));
   }
 
   recordConsent(_record: ConsentRecord): Observable<void> {

@@ -89,6 +89,11 @@ export const SITE = {
     posterPosition: '50% 62%',
   },
 
+  /** Partenaires : bouton « Non hai la partita IVA? Aprila con Fiscozen » sur Per professionisti. */
+  partners: {
+    fiscozenUrl: 'https://www.fiscozen.it/promo/partner/',
+  },
+
   images: {
     hero: { src: '/images/home-apertura.webp', position: '72% center' },
     storytelling: [

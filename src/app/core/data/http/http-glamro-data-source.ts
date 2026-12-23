@@ -7,12 +7,10 @@ import {
   AvailabilityResult,
   City,
   CityCluster,
-  ProfessionalApplication,
   ProfessionalFilter,
   ProfessionalProfile,
   ProfessionalSummary,
   ServiceCategory,
-  SubmitResult,
 } from '../../models/glamro.models';
 import { ConsentRecord } from '../../consent/consent.model';
 import { I18n } from '../../i18n/i18n.service';
@@ -74,15 +72,6 @@ export class HttpGlamroDataSource extends GlamroDataSource {
       service: query.serviceSlug,
       date: query.date,
     });
-  }
-
-  /**
-   * TODO API (fase 2 du plan) : le backend n'a pas encore d'endpoint public pour les
-   * candidatures et les demandes d'assistance. En attendant, l'envoi échoue et le formulaire
-   * affiche son message d'erreur, qui invite à écrire par email.
-   */
-  submitProfessionalApplication(_application: ProfessionalApplication): Observable<SubmitResult> {
-    return throwError(() => new Error('professional applications endpoint not available yet'));
   }
 
   /** TODO API : pas encore d'endpoint pour la preuve de consentement ; le choix reste enregistré dans le navigateur. */

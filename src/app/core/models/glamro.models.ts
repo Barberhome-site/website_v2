@@ -178,20 +178,3 @@ export type AvailabilityResult =
 /* Formulari                                                           */
 /* ------------------------------------------------------------------ */
 
-export interface ProfessionalApplication {
-  firstName: string;
-  lastName: string;
-  email: string;
-  phone: string;
-  citySlug: string;
-  otherCity?: string;
-  specialties: string[];
-  experience: string;
-  hasVatNumber: boolean | null;
-  message?: string;
-}
-
-export interface SubmitResult {
-  ok: true;
-  reference?: string;
-}

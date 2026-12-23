@@ -66,8 +66,8 @@ src/
 | `/disponibilita` | Résultats de « Verifica la disponibilità » (noindex) | SSR |
 | `/professionisti/:id` | Profil professionnel | SSR |
 | `/come-funziona`, `/fiducia`, `/per-professionisti`, `/chi-siamo` | Pages éditoriales | Pré-rendu |
-| `/assistenza` | FAQ, annulations/remboursements, formulaire de contact | SSR |
-| `/per-professionisti/candidatura` | Formulaire de candidature (noindex) | SSR |
+| `/assistenza` | WhatsApp, email déjà rédigée, questions des clients | SSR |
+| `/pro`, `/professionisti` | Store GLAMRO Pro sur téléphone, Per professionisti sur ordinateur (302) | serveur |
 | `/termini`, `/termini-professionisti`, `/privacy`, `/cookie`, `/cancellazioni-rimborsi` | Documents légaux v3 (texte en italien, aussi sous `/en/…`) | Pré-rendu |
 | `/legale/…`, `/en/legal/…`, `/terms`, `/termini-clienti`, `/cookie-policy`, `/index`, `/documents/*.pdf`, `/fr/…`, `/es/…`, `/de/…` | Anciennes adresses | Redirection 301 (`src/server/legacy-redirects.ts`) |
 
@@ -101,7 +101,7 @@ Pour en ajouter une : l'ajouter à ce tableau et à `GUARANTEED_LEGAL_LINKS` dan
 - **URL traduites** : l'italien reste à la racine (`/servizi/capelli`), l'anglais a un préfixe et des segments
   traduits : `/en/services/hair`. Les anciennes adresses en français, espagnol et allemand redirigent en 301 vers la
   page italienne (`src/server/legacy-redirects.ts`, qui garde leurs tables de traduction).
-  Sont traduits : les pages, les catégories de service, les documents légaux et `candidatura`. Ne sont pas traduits :
+  Sont traduits : les pages, les catégories de service et les documents légaux (`candidatura` reste dans la table pour rediriger l'ancienne adresse anglaise). Ne sont pas traduits :
   les villes (noms propres) et les identifiants des professionnels.
 - **Une seule table** : `core/i18n/route-slugs.ts`. Dans le code, les chemins s'écrivent toujours en italien
   (`'/servizi' | lp: i18n.lang()`) ; le pipe `lp`, les routes, le sélecteur de langue, le SEO, le rendu serveur et la
@@ -268,6 +268,11 @@ bios viennent de l'API, en italien.
 - **Come funziona** : quatre étapes (Cerca, Scegli, Prenota, Rilassati) ; sur ordinateur, téléphone fixe à gauche dont
   la capture suit l'étape au centre de l'écran et ligne jaune de progression ; sur téléphone, capture sous chaque étape.
   Captures dans `public/images/app/` (converties depuis `schermate_app` du mockup).
+- **Per professionisti** : logo GLAMRO Pro et stores de l'app Pro en haut et en bas, bande 100 % / 0 € / Tu, six points
+  qui s'ouvrent au survol, au toucher ou au clavier (le supplément client n'apparaît que sous « Costi »), quatre étapes
+  avec WhatsApp et Fiscozen (`SITE.partners`), questions des professionnels. Plus de formulaire de candidature :
+  `/per-professionisti/candidatura` redirige (301) vers la page. `/pro` et `/professionisti` (`server/pro-entry.ts`)
+  mènent au store GLAMRO Pro sur téléphone et à la page sur ordinateur.
 - **Barre du bas (mobile, < 768 px)** : `layout/dock`, « Scarica l'app » (store selon le téléphone, nouvel onglet) et
   WhatsApp avec un message déjà écrit (`whatsappLink()` dans `site.config.ts`).
 - **Réservation** : bouton « Prenota » → popup vers l'App Store / Google Play selon l'appareil ; icône profil sur chaque carte.

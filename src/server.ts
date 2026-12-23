@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { DEFAULT_LANG, localizePath } from './app/core/i18n/i18n.config';
 import { readLangCookie } from './app/core/i18n/lang-cookie';
 import { legacyRedirect } from './server/legacy-redirects';
+import { proEntryRedirect } from './server/pro-entry';
 import { buildSitemapXml } from './server/sitemap';
 import { handleSiteApi, siteApi } from './server/site-api';
 
@@ -52,6 +53,13 @@ app.use((req, res, next) => {
   if (target && target !== req.path) {
     const q = req.originalUrl.indexOf('?');
     res.redirect(301, target + (q >= 0 ? req.originalUrl.slice(q) : ''));
+    return;
+  }
+  // /pro, /professionisti : store GLAMRO Pro sur téléphone, page Per professionisti sinon (302, non mis en cache).
+  const proTarget = proEntryRedirect(req.path, req.get('user-agent'));
+  if (proTarget) {
+    res.set({ 'Cache-Control': 'no-store', Vary: 'User-Agent' });
+    res.redirect(302, proTarget);
     return;
   }
   next();

@@ -1,60 +1,108 @@
-@let t = i18n.d().pro;
+@let d = i18n.d();
+@let t = d.pro;
 @let lang = i18n.lang();
+
+<!-- Ouverture : logo Pro, titre, stores de l'app GLAMRO Pro, photo -->
 <div class="page-head">
-  <div class="container">
-    <app-breadcrumbs [items]="crumbs" />
-    <div class="hero-pro">
-      <div>
-        <p class="eyebrow">{{ t.eyebrow }}</p>
-        <h1>{{ t.title }}</h1>
-        <p class="lead">{{ t.lead }}</p>
-        <div class="cta-row">
-          <a class="btn btn--primary" [routerLink]="'/per-professionisti/candidatura' | lp: lang" (click)="trackApply('pro_hero')">{{ t.apply }}</a>
-          <a class="btn btn--outline" routerLink="." fragment="funzionamento">{{ t.how }}</a>
-        </div>
-      </div>
-      <app-media ratio="4 / 3" [src]="site.images.proPage.src" [position]="site.images.proPage.position" [alt]="i18n.d().photos.proPage" icon="user"
-                 sizes="(min-width: 960px) 40vw, 100vw" />
+  <div class="container two two--center">
+    <div>
+      <app-breadcrumbs [items]="crumbs" />
+      <img class="pro-logo" src="/brand/glamro-pro-icon.webp" alt="GLAMRO Pro" width="64" height="64" decoding="async" />
+      <p class="eyebrow">{{ t.eyebrow }}</p>
+      <h1 class="pro-title">{{ t.title }}</h1>
+      <p class="lead">{{ t.lead }}</p>
+      <app-store-buttons class="pro-stores" app="pro" placement="pro_hero" />
     </div>
+    <app-media class="pro-photo" ratio="1" [src]="site.images.proPage.src" [position]="site.images.proPage.position"
+               [alt]="t.photoAlt" icon="user" [priority]="true" sizes="(min-width: 940px) 48vw, 100vw" />
   </div>
 </div>
 
-<div class="container section">
-  <ul role="list" class="grid" style="--grid-min: 300px">
-    @for (topic of t.topics; track $index; let i = $index) {
-      <li [id]="topicIds[i]" class="card info-card">
-        <h2 class="h3-like"><app-icon [name]="topicIcons[i]" />{{ topic.title }}</h2>
-        <p>{{ topic.text }}</p>
-        @if (topic.placeholder) {
-          <p [class.placeholder]="topic.placeholder.startsWith('[')">{{ topic.placeholder }}</p>
-        }
-      </li>
-    }
-  </ul>
-</div>
+<!-- Bande jaune : trois chiffres -->
+<section class="band" [attr.aria-label]="t.eyebrow">
+  <div class="container">
+    <ul role="list" class="nums">
+      @for (n of t.nums; track $index) {
+        <li><b>{{ n.value }}</b><span>{{ n.text }}</span></li>
+      }
+    </ul>
+  </div>
+</section>
 
-<section class="section section--raised" aria-labelledby="apply-title">
-  <div class="container two-col">
+<!-- Six points à découvrir -->
+<section class="section" aria-labelledby="topics-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">{{ t.topicsEyebrow }}</p>
+        <h2 id="topics-title">{{ t.topicsTitle }}</h2>
+      </div>
+    </div>
+    <ul role="list" class="peek">
+      @for (topic of t.topics; track $index; let i = $index) {
+        <li class="peek__item" [class.is-open]="opened().has(i)">
+          <h3 class="peek__title">
+            <button type="button" class="peek__toggle" [attr.aria-expanded]="opened().has(i)" [attr.aria-controls]="'peek-' + i"
+                    (click)="toggle(i)">
+              {{ topic.title }}
+            </button>
+          </h3>
+          <div class="peek__more" [id]="'peek-' + i">
+            <p class="muted">{{ topic.text }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+    <p class="small muted peek__hint">{{ t.topicsHint }}</p>
+  </div>
+</section>
+
+<!-- Quatre étapes -->
+<section class="section section--raised" aria-labelledby="process-title">
+  <div class="container">
+    <p class="eyebrow">{{ t.processEyebrow }}</p>
+    <h2 id="process-title" class="process-title">{{ t.processTitle }}</h2>
+    <ol role="list" class="steps">
+      @for (step of t.process; track $index; let i = $index) {
+        <li>
+          <span class="steps__num" aria-hidden="true">0{{ i + 1 }}</span>
+          <h3>{{ step.title }}</h3>
+          <p class="muted">{{ step.text }}</p>
+        </li>
+      }
+    </ol>
+    <div class="actions">
+      <a class="btn btn--primary" [href]="whatsappHref" target="_blank" rel="noopener" (click)="track('whatsapp')">
+        <app-icon name="whatsapp" [strokeWidth]="2" />
+        {{ t.whatsapp }}
+        <span class="visually-hidden">{{ d.common.newTab }}</span>
+      </a>
+      <a class="btn btn--outline" [href]="site.partners.fiscozenUrl" target="_blank" rel="noopener" (click)="track('fiscozen')">
+        {{ t.fiscozen }}
+        <span class="visually-hidden">{{ d.common.newTab }}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Questions des professionnels -->
+<section class="section" aria-labelledby="pro-faq-title">
+  <div class="container two">
     <div>
-      <h2 id="apply-title">{{ t.processTitle }}</h2>
-      <ol role="list" class="apply-steps">
-        @for (step of t.process; track $index) {
-          <li><div><strong>{{ step.title }}</strong><br /><span class="muted">{{ step.text }}</span></div></li>
-        }
-      </ol>
-      <div class="cta-row">
-        <a class="btn btn--primary" [routerLink]="'/per-professionisti/candidatura' | lp: lang" (click)="trackApply('pro_process')">{{ t.apply }}</a>
+      <p class="eyebrow">{{ d.common.faq }}</p>
+      <h2 id="pro-faq-title">{{ t.faqTitle }}</h2>
+      <p class="faq-link">
         <a class="link-arrow" [routerLink]="'/termini-professionisti' | lp: lang">{{ t.terms }} <app-icon name="arrow-right" /></a>
-      </div>
-      <div class="pro-app">
-        <h3>{{ t.appTitle }}</h3>
-        <p class="muted">{{ t.appText }}</p>
-        <app-store-buttons app="pro" placement="pro_page" />
-      </div>
+      </p>
     </div>
-    <div>
-      <h2>{{ i18n.d().common.faq }}</h2>
-      <app-faq-list [faqs]="t.faqs" />
-    </div>
+    <app-faq-list [faqs]="t.faqs" />
+  </div>
+</section>
+
+<!-- Fin : stores de l'app Pro -->
+<section class="section final" aria-labelledby="pro-final-title">
+  <div class="container">
+    <h2 id="pro-final-title" class="final__title">{{ t.finalTitle }}</h2>
+    <app-store-buttons app="pro" placement="pro_final" />
   </div>
 </section>

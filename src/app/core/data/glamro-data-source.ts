@@ -4,12 +4,10 @@ import {
   AvailabilityResult,
   City,
   CityCluster,
-  ProfessionalApplication,
   ProfessionalFilter,
   ProfessionalProfile,
   ProfessionalSummary,
   ServiceCategory,
-  SubmitResult,
 } from '../models/glamro.models';
 import { ConsentRecord } from '../consent/consent.model';
 
@@ -47,8 +45,6 @@ export abstract class GlamroDataSource {
 
   /** Recherche de disponibilité : ville ou CAP + service + date. */
   abstract searchAvailability(query: AvailabilityQuery): Observable<AvailabilityResult>;
-
-  abstract submitProfessionalApplication(application: ProfessionalApplication): Observable<SubmitResult>;
 
   /** Enregistre la preuve du consentement côté serveur (brief §13, P0). */
   abstract recordConsent(record: ConsentRecord): Observable<void>;

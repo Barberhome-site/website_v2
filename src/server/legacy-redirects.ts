@@ -190,8 +190,12 @@ const OLD_SERVICES: Record<string, string> = {
   nails: '/servizi/estetica',
 };
 
-/** Anciennes adresses italiennes encore à moderniser (/legale/…, catégories supprimées), ou null. */
+/** Anciennes adresses italiennes encore à moderniser (/legale/…, catégories supprimées, candidature), ou null. */
 function modernizeItalian(segments: string[]): string | null {
+  // Formulaire de candidature supprimé le 24/12/2026 : on entre dans GLAMRO depuis l'app GLAMRO Pro.
+  if (segments[0] === 'per-professionisti' && segments[1] === 'candidatura') {
+    return '/per-professionisti';
+  }
   if (segments[0] === 'legale') {
     return OLD_LEGAL_DOCS[segments[1] ?? ''] ?? '/termini';
   }
@@ -224,6 +228,9 @@ export function legacyRedirect(pathname: string): string | null {
     // Les anciennes catégories gardaient le même slug en anglais (/en/services/barber, /en/services/nails).
     if (segments[1] === 'services' && Object.hasOwn(OLD_SERVICES, segments[2] ?? '')) {
       return localizePath(OLD_SERVICES[segments[2]], 'en');
+    }
+    if (segments[1] === 'for-professionals' && segments[2] === 'apply') {
+      return localizePath('/per-professionisti', 'en');
     }
     return null;
   }

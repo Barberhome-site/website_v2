@@ -50,6 +50,14 @@ describe('legacyRedirect', () => {
     expect(legacyRedirect('/de/leistungen/barbier')).toBe('/servizi/capelli');
   });
 
+  it('envoie l\'ancien formulaire de candidature vers Per professionisti', () => {
+    expect(legacyRedirect('/per-professionisti/candidatura')).toBe('/per-professionisti');
+    expect(legacyRedirect('/per-professionisti/candidatura/')).toBe('/per-professionisti');
+    expect(legacyRedirect('/en/for-professionals/apply')).toBe('/en/for-professionals');
+    expect(legacyRedirect('/fr/pour-les-professionnels/candidature')).toBe('/per-professionisti');
+    expect(legacyRedirect('/per-professionisti')).toBeNull();
+  });
+
   it('redirige les adresses fixes du site précédent, de l\'app et du backend', () => {
     expect(legacyRedirect('/terms')).toBe('/termini');
     expect(legacyRedirect('/termini-clienti')).toBe('/termini');

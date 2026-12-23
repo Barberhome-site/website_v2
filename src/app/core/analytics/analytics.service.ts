@@ -11,7 +11,6 @@ export type AnalyticsEventName =
   | 'view_professional'
   | 'store_click'
   | 'pro_cta_click'
-  | 'start_application'
   | 'support_click';
 
 export type AnalyticsParams = Record<string, string | number | boolean | null | undefined>;

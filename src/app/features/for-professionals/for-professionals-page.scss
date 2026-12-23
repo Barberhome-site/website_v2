@@ -1,0 +1,236 @@
+.two {
+  display: grid;
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+
+  @media (min-width: 940px) {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  &--center {
+    align-items: center;
+  }
+
+  h2 {
+    margin: 0;
+  }
+}
+
+/* ---------- Ouverture ---------- */
+.pro-logo {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin: 1rem 0 1.2rem;
+  border-radius: 14px;
+}
+
+.pro-title {
+  font-size: clamp(2rem, 1.2rem + 3.2vw, 3.6rem);
+}
+
+.pro-stores {
+  margin-top: 1.8rem;
+}
+
+.pro-photo {
+  border-radius: 22px;
+}
+
+/* ---------- Bande jaune ---------- */
+.band {
+  padding-block: clamp(2.5rem, 2rem + 2vw, 4rem);
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+
+.nums {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 1.6rem 1.6rem 1.6rem 0;
+    border-top: 3px solid var(--c-on-accent);
+  }
+
+  b {
+    display: block;
+    margin-bottom: 0.7rem;
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 1.8rem + 2.4vw, 3.8rem);
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  span {
+    display: block;
+    max-width: 26ch;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+}
+
+/* ---------- Six points (s'ouvrent au survol, au focus ou au clic) ---------- */
+.peek {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  align-items: start;
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.peek__item {
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-l);
+  background: var(--c-card);
+  transition:
+    border-color 0.25s var(--ease),
+    background-color 0.25s var(--ease);
+}
+
+.peek__title {
+  margin: 0;
+}
+
+.peek__toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 1.6rem 1.6rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &::after {
+    content: '+';
+    flex: none;
+    color: var(--c-accent);
+    font-size: 1.4rem;
+    line-height: 1;
+    transition: transform 0.3s var(--ease);
+  }
+
+  &:focus-visible {
+    outline-offset: -3px;
+  }
+}
+
+// Fermé : hauteur nulle et masqué aussi pour les lecteurs d'écran ; ouvert au survol, au focus ou au clic.
+.peek__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  padding: 0 1.6rem 1.6rem;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.35s var(--ease),
+    visibility 0.35s;
+
+  > p {
+    overflow: hidden;
+    margin: 0;
+    opacity: 0;
+    transition:
+      opacity 0.3s var(--ease),
+      padding-top 0.35s var(--ease);
+  }
+}
+
+.peek__item:hover,
+.peek__item:focus-within,
+.peek__item.is-open {
+  border-color: var(--c-accent);
+  background: #1e1e1e;
+
+  .peek__more {
+    grid-template-rows: 1fr;
+    visibility: visible;
+
+    > p {
+      padding-top: 0.8rem;
+      opacity: 1;
+    }
+  }
+
+  .peek__toggle::after {
+    transform: rotate(45deg);
+  }
+}
+
+.peek__hint {
+  margin: 1rem 0 0;
+}
+
+/* ---------- Étapes ---------- */
+.process-title {
+  margin: 0 0 2.2rem;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--c-border);
+
+  li {
+    padding: 2rem 2rem 2rem 0;
+    border-bottom: 1px solid var(--c-border);
+  }
+
+  h3 {
+    margin: 0 0 0.5rem;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.steps__num {
+  display: block;
+  margin-bottom: 1rem;
+  font-family: var(--font-display);
+  font-size: 3.4rem;
+  line-height: 1;
+  color: var(--c-accent);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.2rem;
+}
+
+/* ---------- FAQ et fin ---------- */
+.faq-link {
+  margin: 1.5rem 0 0;
+}
+
+.final__title {
+  margin: 0 0 1.6rem;
+  max-width: 14ch;
+  font-size: clamp(2rem, 1.3rem + 3.4vw, 4rem);
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .peek__item,
+  .peek__more,
+  .peek__more > p,
+  .peek__toggle::after {
+    transition: none;
+  }
+}

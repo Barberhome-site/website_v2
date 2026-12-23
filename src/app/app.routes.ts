@@ -65,10 +65,6 @@ function pageRoutes(lang: Lang): Routes {
         import('./features/for-professionals/for-professionals-page').then((m) => m.ForProfessionalsPage),
     },
     {
-      path: p('per-professionisti/candidatura'),
-      loadComponent: () => import('./features/for-professionals/application-page').then((m) => m.ApplicationPage),
-    },
-    {
       path: p('chi-siamo'),
       loadComponent: () => import('./features/about/about-page').then((m) => m.AboutPage),
     },
