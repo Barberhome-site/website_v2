@@ -12,7 +12,7 @@ import { asyncState } from '../../core/utils/async-state';
 import { AppFinalCta } from '../../shared/components/app-promo/app-final-cta';
 import { AppStrip } from '../../shared/components/app-promo/app-strip';
 import { CoverageMap } from '../../shared/components/coverage-map/coverage-map';
-import { Icon, IconName } from '../../shared/components/icon/icon';
+import { Icon } from '../../shared/components/icon/icon';
 import { Media } from '../../shared/components/media/media';
 import { ProsCarousel } from '../../shared/components/pros-carousel/pros-carousel';
 import { ServiceCard } from '../../shared/components/service-card/service-card';
@@ -58,10 +58,6 @@ export class HomePage {
     const list = this.pros().value;
     return city ? list.filter((p) => p.citySlug === city) : list;
   });
-
-  /** Icônes (non traduisibles) associées aux étapes et avantages du dictionnaire. */
-  protected readonly stepIcons: IconName[] = ['search', 'calendar', 'home'];
-  protected readonly benefitIcons: IconName[] = ['users', 'calendar', 'card', 'headset'];
 
   constructor() {
     const t = this.i18n.d();

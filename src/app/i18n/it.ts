@@ -241,6 +241,9 @@ export const IT = {
     title: 'Il tuo prossimo appuntamento viene da te.',
   },
   home: {
+    howEyebrow: 'Tre passi',
+    whereEyebrow: 'Mappa',
+    prosEyebrow: 'Vicino a te',
     appStripBook: 'Prenota in un minuto, dal telefono.',
     appStripPros: 'Li trovi tutti nell\'app.',
     watchVideo: 'Guarda il video',
@@ -277,8 +280,7 @@ export const IT = {
     whereSubtitle: 'Professionisti verificati nelle città in cui il servizio è prenotabile.',
     whereAll: 'Tutte le città',
     proEyebrow: 'Entra nella community',
-    proTitle: 'Per professionisti',
-    proLead: 'Lavora con clienti nella tua zona, nei giorni e negli orari che scegli tu.',
+    proTitle: 'Lavori nel beauty? GLAMRO è il tuo nuovo canale.',
     proCta: 'Diventa professionista',
     proBenefits: [
       'Ricevi prenotazioni nelle zone in cui lavori',

@@ -238,6 +238,9 @@ export const EN: Dict = {
     title: 'Your next appointment comes to you.',
   },
   home: {
+    howEyebrow: 'Three steps',
+    whereEyebrow: 'Map',
+    prosEyebrow: 'Near you',
     appStripBook: 'Book in a minute, from your phone.',
     appStripPros: 'You\'ll find them all in the app.',
     watchVideo: 'Watch the video',
@@ -274,8 +277,7 @@ export const EN: Dict = {
     whereSubtitle: 'Verified professionals in the cities where the service can be booked.',
     whereAll: 'All cities',
     proEyebrow: 'Join the community',
-    proTitle: 'For professionals',
-    proLead: 'Work with clients in your area, on the days and at the times you choose.',
+    proTitle: 'Work in beauty? GLAMRO is your new channel.',
     proCta: 'Become a professional',
     proBenefits: [
       'Receive bookings in the areas where you work',
